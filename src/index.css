@@ -307,6 +307,200 @@ h6 {
     }
 }
 
+/* ---------------------------------------------------------------- cover */
+
+.cover {
+    position: relative;
+    min-height: 100svh;
+    overflow: clip;
+    background: var(--ink);
+    color: var(--on-dark);
+    --focus: var(--on-dark);
+}
+
+.cover-inner {
+    display: flex;
+    width: 100%;
+    max-width: 1800px;
+    min-height: 100svh;
+    flex-direction: column;
+    margin-inline: auto;
+    padding: clamp(20px, 4vh, 40px) clamp(24px, 7vw, 120px) clamp(24px, 4.4vh, 48px)
+        calc(var(--depth) + clamp(24px, 5vw, 96px));
+    padding-top: max(clamp(20px, 4vh, 40px), env(safe-area-inset-top));
+}
+
+.cover-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    color: var(--on-dark-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.cover-main {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 72px);
+    padding-block: clamp(24px, 4vh, 48px);
+}
+
+.cover-copy {
+    min-width: 0;
+}
+
+.cover-kicker {
+    margin-bottom: clamp(14px, 2.4vh, 22px);
+    color: var(--on-dark-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.cover-title {
+    max-width: 12ch;
+    font-size: clamp(40px, 5vw, 92px);
+    font-weight: 600;
+    line-height: 0.96;
+    letter-spacing: -0.055em;
+    text-wrap: balance;
+}
+
+.cover-sub {
+    max-width: 36ch;
+    margin-top: clamp(20px, 3vh, 30px);
+    color: var(--on-dark-muted);
+    font-size: clamp(15px, 1.15vw, 18px);
+    line-height: 1.5;
+    text-wrap: pretty;
+}
+
+.cover-field-wrap {
+    display: flex;
+    width: 100%;
+    max-width: 580px;
+    aspect-ratio: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    justify-self: end;
+}
+
+.cover-field {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+    pointer-events: auto;
+    touch-action: pan-y;
+}
+
+.cover-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px 32px;
+    border-top: 1px solid rgb(242 240 235 / 24%);
+    padding-top: 16px;
+}
+
+.cover-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px clamp(18px, 3vw, 36px);
+}
+
+.cover-note {
+    max-width: 52ch;
+    color: var(--on-dark-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.cover-start {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 12px;
+    color: var(--on-dark);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+}
+
+.cover-start-arrow {
+    width: auto;
+    height: 30px;
+    transition: transform 160ms ease;
+}
+
+@media (hover: hover) {
+    .cover-start:hover .cover-start-arrow {
+        transform: translateY(3px);
+    }
+}
+
+.console-trigger {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgb(242 240 235 / 28%);
+    border-radius: 999px;
+    padding: 8px 14px;
+    color: var(--on-dark);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+        border-color 160ms var(--ease-out),
+        background-color 160ms var(--ease-out),
+        transform 140ms var(--ease-out);
+}
+
+@media (hover: hover) {
+    .console-trigger:hover {
+        border-color: rgb(242 240 235 / 56%);
+        background-color: rgb(242 240 235 / 6%);
+    }
+
+    .contact .console-trigger:hover {
+        border-color: var(--ink);
+        background-color: rgb(27 26 23 / 5%);
+    }
+}
+
+.console-key {
+    color: var(--on-dark-muted);
+    font-size: 13px;
+}
+
+.contact .console-trigger {
+    border-color: var(--line-strong);
+    color: var(--ink);
+}
+
+.contact .console-key {
+    color: var(--ink-muted);
+}
+
 /* ---------------------------------------------------------------- section */
 
 .section {
