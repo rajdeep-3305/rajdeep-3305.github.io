@@ -1,4 +1,5 @@
 import { useLayoutEffect } from "react"
+import { Cat2D } from "./components/Cat2D"
 import { DepthRail } from "./components/DepthRail"
 import { ArrowDown } from "./components/Glyphs"
 import {
@@ -50,6 +51,10 @@ export default function App() {
               <p className="cover-sub">
                 @AxionAOSP · device &amp; kernel trees · Linux C drivers · browser tools
               </p>
+            </div>
+
+            <div className="cover-field-wrap">
+              <Cat2D />
             </div>
           </div>
 
