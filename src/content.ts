@@ -21,3 +21,7 @@ export const about = {
     { label: "Orgs", value: "AxionAOSP · rubyx-prjkt" },
   ],
 }
+
+export const hooks = {
+  about: "Scroll down for the actual repos behind the handle.",
+}

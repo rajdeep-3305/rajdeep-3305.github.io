@@ -1,11 +1,51 @@
-import { useLayoutEffect } from "react"
+import { useLayoutEffect, type ReactNode } from "react"
 import { Cat2D } from "./components/Cat2D"
 import { DepthRail } from "./components/DepthRail"
-import { ArrowDown } from "./components/Glyphs"
+import { ArrowDown, Star } from "./components/Glyphs"
 import {
   about,
+  hooks,
 } from "./content"
 
+
+function Section({
+  id,
+  rail,
+  kicker,
+  titleId,
+  hook,
+  tone = "paper",
+  children,
+}: {
+  id: string
+  rail: string
+  kicker: string
+  titleId: string
+  hook: string
+  tone?: "paper" | "ink"
+  children: ReactNode
+}) {
+  return (
+    <section id={id} aria-labelledby={titleId} className={`section tone-${tone}`}>
+      <div className="section-rail" aria-hidden="true">
+        <div className="section-rail-inner">
+          <span className="rail-title">{rail}</span>
+        </div>
+      </div>
+
+      <div className="section-body">
+        <div className="section-inner">
+          <p className="kicker">{kicker}</p>
+          {children}
+          <p className="section-hook">
+            <Star className="hook-star" />
+            <span>{hook}</span>
+          </p>
+        </div>
+      </div>
+    </section>
+  )
+}
 export default function App() {
 
   useLayoutEffect(() => {
@@ -71,6 +111,34 @@ export default function App() {
       </header>
 
       <main id="main" tabIndex={-1}>
+        <Section
+          id="about"
+          rail="About"
+          kicker={about.handle}
+          titleId="about-title"
+          hook={hooks.about}
+        >
+          <div className="about-grid">
+            <div>
+              <h2 id="about-title" className="section-title" tabIndex={-1}>
+                {about.lead}
+              </h2>
+            </div>
+
+            <div className="about-copy">
+              <p className="section-lead">{about.body}</p>
+              <dl className="build-plate">
+                {about.bench.map((item) => (
+                  <div key={item.label}>
+                    <dt>{item.label}</dt>
+                    <dd>{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </Section>
+
       </main>
     </div>
   )
