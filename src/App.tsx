@@ -1,12 +1,37 @@
 import { useLayoutEffect, type ReactNode } from "react"
 import { Cat2D } from "./components/Cat2D"
 import { DepthRail } from "./components/DepthRail"
-import { ArrowDown, Star } from "./components/Glyphs"
+import { ArrowDown, ArrowUpRight, Star } from "./components/Glyphs"
+import { VeyloglyphPreview } from "./components/VeyloglyphPreview"
 import {
   about,
   hooks,
+  veyloglyph,
 } from "./content"
 
+
+function ExternalLink({
+  href,
+  children,
+  className,
+}: {
+  href: string
+  children: ReactNode
+  className?: string
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className ? `text-link ${className}` : "text-link"}
+    >
+      {children}
+      <ArrowUpRight className="text-link-arrow" />
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  )
+}
 
 function Section({
   id,
@@ -137,6 +162,44 @@ export default function App() {
               </dl>
             </div>
           </div>
+        </Section>
+
+        <Section
+          id="interface"
+          rail="Userspace"
+          kicker="userspace"
+          titleId="interface-title"
+          hook={hooks.interface}
+        >
+          <div className="section-head">
+            <h2 id="interface-title" className="section-title" tabIndex={-1}>
+              Things I built to poke at.
+            </h2>
+            <p className="section-lead">
+              A browser ASCII studio, a resource-capped Python sandbox, and porting notes that grew
+              bigger than planned.
+            </p>
+          </div>
+
+          <div className="feature feature--split">
+            <VeyloglyphPreview />
+
+            <div className="feature-copy">
+              <p className="mono-label">Veyloglyph</p>
+              <h3 className="feature-title">Characters become presence.</h3>
+              <p>
+                A local-first ASCII portrait studio in vanilla JS and WebGL. Pick a photo or camera,
+                switch alphabets or spell phrases across the grid, mark eyes to blink, and export
+                PNG or looping video without a backend.
+              </p>
+              <p className="mono-note">Zero dependencies · 4 alphabets · 5 palettes · offline PWA</p>
+              <div className="link-row">
+                <ExternalLink href={veyloglyph.href}>Open studio</ExternalLink>
+                <ExternalLink href={veyloglyph.source}>Source</ExternalLink>
+              </div>
+            </div>
+          </div>
+
         </Section>
 
       </main>

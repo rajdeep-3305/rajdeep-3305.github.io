@@ -22,6 +22,12 @@ export const about = {
   ],
 }
 
+export const veyloglyph = {
+  href: "https://rajdeep-3305.github.io/veyloglyph/",
+  source: "https://github.com/rajdeep-3305/veyloglyph",
+}
+
 export const hooks = {
   about: "Scroll down for the actual repos behind the handle.",
+  interface: "Everything up here runs on a browser canvas or inside a sandboxed subprocess.",
 }
