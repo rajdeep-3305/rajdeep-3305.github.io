@@ -27,6 +27,46 @@ export const veyloglyph = {
   source: "https://github.com/rajdeep-3305/veyloglyph",
 }
 
+export const runedact = {
+  href: "https://runedact.onrender.com/",
+  source: "https://github.com/rajdeep-3305/Runedact",
+  limits: "setrlimit · 2 s CPU · 64 MB RAM · 1 process · AST pass · leak guard",
+  coldStart: "Lives on Render's free tier, so the first wake-up takes ~17 s.",
+}
+
+export const portingGuides = {
+  main: {
+    name: "android-porting-guide",
+    stars: 25,
+    line: "Notes and walkthroughs for custom ROMs, GSIs, recovery porting, AVB, and SELinux headaches.",
+    href: "https://github.com/rajdeep-3305/android-porting-guide",
+  },
+  bbk: {
+    name: "bbk-rom-porting",
+    stars: 4,
+    line: "Field notes from porting ColorOS, OxygenOS, and RealmeUI.",
+    href: "https://github.com/rajdeep-3305/bbk-rom-porting",
+  },
+}
+
+export const hintProblem = {
+  prompt: "Given a sorted list of integers and a target, find two numbers that add up to the target.",
+  hints: [
+    {
+      level: "Concept",
+      body: "The list is sorted. You can use that order instead of checking every pair.",
+    },
+    {
+      level: "Structure",
+      body: "Two indices, one at each end. The sum tells you which one to move.",
+    },
+    {
+      level: "Target",
+      body: "If the sum is too small, move the left index right. If it is too large, move the right index left.",
+    },
+  ],
+}
+
 export const hooks = {
   about: "Scroll down for the actual repos behind the handle.",
   interface: "Everything up here runs on a browser canvas or inside a sandboxed subprocess.",

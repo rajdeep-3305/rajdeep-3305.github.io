@@ -904,3 +904,129 @@ h6 {
     letter-spacing: -0.04em;
 }
 
+/* ---------------------------------------------------------------- ladder */
+
+.ladder {
+    width: 100%;
+    border: 1px solid var(--rule);
+    background: var(--paper-2);
+    padding: clamp(16px, 2vw, 24px);
+}
+
+.ladder-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    color: var(--fg-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.ladder-problem {
+    margin-top: 16px;
+    border-top: 1px solid var(--rule);
+    padding-top: 14px;
+}
+
+.ladder-problem p {
+    margin-top: 6px;
+    color: var(--fg-soft);
+    font-size: 14.5px;
+    line-height: 1.5;
+}
+
+.ladder-empty {
+    margin-top: 18px;
+    border-top: 1px solid var(--rule);
+    padding-top: 14px;
+    color: var(--fg-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.ladder-list {
+    margin-top: 18px;
+    border-top: 1px solid var(--rule);
+    padding: 0;
+    list-style: none;
+}
+
+.ladder-item {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 16px;
+    border-bottom: 1px solid var(--rule);
+    padding-block: 12px;
+    animation: ladder-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ladder-level {
+    color: var(--fg-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.ladder-item[data-current="true"] .ladder-level {
+    color: var(--fg);
+}
+
+.ladder-item p {
+    color: var(--fg-soft);
+    font-size: 14.5px;
+    line-height: 1.5;
+}
+
+.ladder-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 18px;
+    margin-top: 18px;
+}
+
+.ladder-action {
+    min-height: 44px;
+    border: 1px solid var(--fg);
+    border-radius: 999px;
+    background: var(--fg);
+    padding: 8px 18px;
+    color: var(--bg);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    transition:
+        background-color 160ms ease,
+        color 160ms ease;
+}
+
+@media (hover: hover) {
+    .ladder-action:hover {
+        background: transparent;
+        color: var(--fg);
+    }
+}
+
+.ladder-note {
+    color: var(--fg-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+}
+
+@keyframes ladder-in {
+    from {
+        opacity: 0;
+        translate: 0 6px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+

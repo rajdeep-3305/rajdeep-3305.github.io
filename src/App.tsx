@@ -2,10 +2,13 @@ import { useLayoutEffect, type ReactNode } from "react"
 import { Cat2D } from "./components/Cat2D"
 import { DepthRail } from "./components/DepthRail"
 import { ArrowDown, ArrowUpRight, Star } from "./components/Glyphs"
+import { HintLadder } from "./components/HintLadder"
 import { VeyloglyphPreview } from "./components/VeyloglyphPreview"
 import {
   about,
   hooks,
+  portingGuides,
+  runedact,
   veyloglyph,
 } from "./content"
 
@@ -200,6 +203,42 @@ export default function App() {
             </div>
           </div>
 
+          <div className="feature">
+            <div className="feature-copy">
+              <p className="mono-label">Runedact</p>
+              <h3 className="feature-title">A hint, never the answer.</h3>
+              <p>
+                A FastAPI Python sandbox with an embedded DSA mentor. Code runs in a subprocess
+                under strict <code>setrlimit</code> bounds, passes through an AST complexity check,
+                and gets a three-tier hint guarded against leaking solutions.
+              </p>
+              <p className="mono-note">{runedact.limits}</p>
+              <p className="mono-note">{runedact.coldStart}</p>
+              <div className="link-row">
+                <ExternalLink href={runedact.href}>Open Runedact</ExternalLink>
+                <ExternalLink href={runedact.source}>Source</ExternalLink>
+              </div>
+            </div>
+
+            <HintLadder />
+          </div>
+
+          <div className="notes-strip">
+            <div className="notes-item">
+              <p className="mono-label">
+                {portingGuides.main.name} · {portingGuides.main.stars} ★
+              </p>
+              <p>{portingGuides.main.line}</p>
+              <ExternalLink href={portingGuides.main.href}>Read the guide</ExternalLink>
+            </div>
+            <div className="notes-item">
+              <p className="mono-label">
+                {portingGuides.bbk.name} · {portingGuides.bbk.stars} ★
+              </p>
+              <p>{portingGuides.bbk.line}</p>
+              <ExternalLink href={portingGuides.bbk.href}>Read BBK notes</ExternalLink>
+            </div>
+          </div>
         </Section>
 
       </main>
