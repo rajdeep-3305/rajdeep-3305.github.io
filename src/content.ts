@@ -67,7 +67,81 @@ export const hintProblem = {
   ],
 }
 
+export const frameworkFixes = [
+  {
+    repo: "android_axion_sdk",
+    pr: "#18",
+    diff: "+12/-6",
+    line: "Stopped a SystemUI restart from taking system_server down in a soft reboot.",
+    note: "Detached stale dragonite binder hooks cleanly when SystemUI died instead of crashing system_server.",
+    href: "https://github.com/AxionAOSP/android_axion_sdk/pull/18",
+  },
+  {
+    repo: "android_axion_sdk",
+    pr: "#19",
+    diff: "+21/-9",
+    line: "Fixed game-mode boost handle leaks and multi-process game detection.",
+    note: "Released lingering boost handles on package switch and matched child/companion processes in games.",
+    href: "https://github.com/AxionAOSP/android_axion_sdk/pull/19",
+  },
+  {
+    repo: "android_frameworks_base",
+    pr: "#72",
+    diff: "+37/-12",
+    line: "Fixed process freezing for non-cached and foreground sibling processes.",
+    note: "Multi-process games run companion services at perceptible adj (201) while TOP; the freezer was hitting them mid-OomAdj.",
+    href: "https://github.com/AxionAOSP/android_frameworks_base/pull/72",
+  },
+  {
+    repo: "android_frameworks_av",
+    pr: "#8",
+    diff: "+6/-0",
+    line: "Prevented audio effects from suspending software Dolby Atmos.",
+    note: "Added the DAP SW UUID (9d4921da-…) to AudioFlinger's suspension bypass list to stop transition glitches.",
+    href: "https://github.com/AxionAOSP/android_frameworks_av/pull/8",
+  },
+  {
+    repo: "android_frameworks_av",
+    pr: "#9",
+    diff: "+906/-0",
+    line: "Wired AC4Tbl decoder parameters for Dolby AC4 across av and native.",
+    note: "Exposed Dolby AC4 table parameters across frameworks/av and frameworks/native so vendor decoders receive full metadata.",
+    href: "https://github.com/AxionAOSP/android_frameworks_av/pull/9",
+  },
+  {
+    repo: "android_system_core",
+    pr: "#4",
+    diff: "+1/-0",
+    line: "Disabled RefBase CallStack unwinding in user builds.",
+    note: "Without -DANDROID_UTILS_CALLSTACK_ENABLED=0, stray RefBase destructors symbolized ~50-frame stacks (~20 ms each on device).",
+    href: "https://github.com/AxionAOSP/android_system_core/pull/4",
+  },
+  {
+    repo: "android_frameworks_base",
+    pr: "#51",
+    diff: "+4/-4",
+    line: "Relaxed default 5G NR SA SS-RSRP thresholds and dual-SIM roaming UI.",
+    note: "AOSP defaults demanded -65 dBm for full bars even when real-world 5G SA sits smoothly around -90 to -115 dBm.",
+    href: "https://github.com/AxionAOSP/android_frameworks_base/pull/51",
+  },
+  {
+    repo: "android_external_wpa_supplicant_8",
+    pr: "#1",
+    diff: "+621/-1",
+    line: "Imported MediaTek WLAN chip OUI updates.",
+    note: "Brought in MediaTek vendor OUI definitions needed for MTK Wi-Fi targets on AOSP.",
+    href: "https://github.com/AxionAOSP/android_external_wpa_supplicant_8/pull/1",
+  },
+]
+
+export const axionOrg = {
+  href: "https://github.com/AxionAOSP",
+  searchHref: "https://github.com/search?q=is%3Apr+author%3Arajdeep-3305&type=pullrequests",
+  line: "Most of this goes into @AxionAOSP, alongside maintaining the official rubyx OTA channel from v2.3 through v2.9.",
+}
+
 export const hooks = {
   about: "Scroll down for the actual repos behind the handle.",
   interface: "Everything up here runs on a browser canvas or inside a sandboxed subprocess.",
+  platform: "Beneath the UI, most of the real time goes to binder, audio HALs, and stubborn device trees.",
 }

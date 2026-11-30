@@ -1,4 +1,4 @@
-import { useLayoutEffect, type ReactNode } from "react"
+import { useLayoutEffect, useState, type ReactNode } from "react"
 import { Cat2D } from "./components/Cat2D"
 import { DepthRail } from "./components/DepthRail"
 import { ArrowDown, ArrowUpRight, Star } from "./components/Glyphs"
@@ -6,6 +6,8 @@ import { HintLadder } from "./components/HintLadder"
 import { VeyloglyphPreview } from "./components/VeyloglyphPreview"
 import {
   about,
+  axionOrg,
+  frameworkFixes,
   hooks,
   portingGuides,
   runedact,
@@ -75,6 +77,19 @@ function Section({
   )
 }
 export default function App() {
+  const [openNotes, setOpenNotes] = useState<Record<string, boolean>>({})
+
+
+  const allNotesOpen = frameworkFixes.every((fix) => openNotes[fix.href])
+
+  const toggleNote = (href: string) => {
+    setOpenNotes((current) => ({ ...current, [href]: !current[href] }))
+  }
+
+  const toggleAllNotes = () => {
+    const next = !allNotesOpen
+    setOpenNotes(Object.fromEntries(frameworkFixes.map((fix) => [fix.href, next])))
+  }
 
   useLayoutEffect(() => {
     const scrollToHash = (smooth: boolean) => {
@@ -239,6 +254,74 @@ export default function App() {
               <ExternalLink href={portingGuides.bbk.href}>Read BBK notes</ExternalLink>
             </div>
           </div>
+        </Section>
+
+        <Section
+          id="platform"
+          rail="Framework"
+          kicker="framework & trees"
+          titleId="platform-title"
+          hook={hooks.platform}
+        >
+          <div className="section-head">
+            <h2 id="platform-title" className="section-title" tabIndex={-1}>
+              The framework is where the weird bugs hide.
+            </h2>
+            <p className="section-lead">
+              Most commits aren&apos;t flashy features. They&apos;re boost handles surviving restarts,
+              audio effects staying awake across lifecycles, or sibling processes that shouldn&apos;t
+              have been frozen.
+            </p>
+          </div>
+
+          <div className="proof">
+            <div className="proof-head">
+              <span>Things fixed in @AxionAOSP</span>
+              <button type="button" className="proof-toggle-all" onClick={toggleAllNotes}>
+                {allNotesOpen ? "hide notes" : "show notes"}
+              </button>
+            </div>
+            {frameworkFixes.map((fix) => {
+              const expanded = Boolean(openNotes[fix.href])
+              return (
+                <div key={fix.href} className="proof-item">
+                  <div className="proof-line-wrap">
+                    <a
+                      href={fix.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="proof-row"
+                    >
+                      <span className="proof-repo">
+                        {fix.repo} <span className="proof-pr">{fix.pr}</span>
+                        <span className="proof-diff">{fix.diff}</span>
+                      </span>
+                      <span className="proof-line">{fix.line}</span>
+                      <ArrowUpRight className="proof-arrow" />
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                    <button
+                      type="button"
+                      className="proof-note-btn"
+                      aria-expanded={expanded}
+                      aria-label={`${expanded ? "Hide" : "Show"} technical note for ${fix.repo} ${fix.pr}`}
+                      onClick={() => toggleNote(fix.href)}
+                    >
+                      {expanded ? "−" : "+"}
+                    </button>
+                  </div>
+                  {expanded ? <p className="proof-note">{fix.note}</p> : null}
+                </div>
+              )
+            })}
+          </div>
+
+          <p className="count-line">
+            {axionOrg.line}{" "}
+            <ExternalLink href={axionOrg.href}>AxionAOSP</ExternalLink>{" "}
+            <ExternalLink href={axionOrg.searchHref}>All PRs</ExternalLink>
+          </p>
+
         </Section>
 
       </main>
