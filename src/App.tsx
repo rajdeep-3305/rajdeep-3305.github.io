@@ -7,6 +7,7 @@ import { VeyloglyphPreview } from "./components/VeyloglyphPreview"
 import {
   about,
   axionOrg,
+  deviceTrees,
   frameworkFixes,
   hooks,
   portingGuides,
@@ -322,6 +323,19 @@ export default function App() {
             <ExternalLink href={axionOrg.searchHref}>All PRs</ExternalLink>
           </p>
 
+          <div className="trees-grid">
+            {deviceTrees.map((tree) => (
+              <article key={tree.name} className="tree-card">
+                <p className="mono-label">{tree.name}</p>
+                <p className="tree-target">{tree.target}</p>
+                <p className="tree-line">{tree.line}</p>
+                <div className="link-row">
+                  <ExternalLink href={tree.href}>Org / repo</ExternalLink>
+                  <ExternalLink href={tree.secondaryHref}>{tree.secondaryLabel}</ExternalLink>
+                </div>
+              </article>
+            ))}
+          </div>
         </Section>
 
       </main>

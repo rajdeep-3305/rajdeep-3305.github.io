@@ -140,6 +140,33 @@ export const axionOrg = {
   line: "Most of this goes into @AxionAOSP, alongside maintaining the official rubyx OTA channel from v2.3 through v2.9.",
 }
 
+export const deviceTrees = [
+  {
+    name: "rubyx-prjkt",
+    target: "Redmi Note 12 Pro / Pro+ 5G · MT6877",
+    line: "Device, vendor, MIUI/Leica camera, Dolby Atmos + Vision, MediaTek IMS, and kernel trees.",
+    href: "https://github.com/rubyx-prjkt",
+    secondaryLabel: "device_xiaomi_rubyx",
+    secondaryHref: "https://github.com/rubyx-prjkt/device_xiaomi_rubyx",
+  },
+  {
+    name: "gta4xl-unified",
+    target: "Galaxy Tab S6 Lite · Exynos",
+    line: "Unified device, kernel, vendor, and Samsung SLSI graphics/audio HAL manifests.",
+    href: "https://github.com/gta4xl-unified",
+    secondaryLabel: "local_manifests",
+    secondaryHref: "https://github.com/gta4xl-unified/local_manifests",
+  },
+  {
+    name: "everpal",
+    target: "Redmi Note 11T 5G / POCO M4 Pro 5G",
+    line: "Device, vendor, and proprietary MIUI camera trees.",
+    href: "https://github.com/rajdeep-3305/device_xiaomi_miuicamera-everpal",
+    secondaryLabel: "vendor_miuicamera",
+    secondaryHref: "https://github.com/rajdeep-3305/vendor_xiaomi_miuicamera-everpal",
+  },
+]
+
 export const hooks = {
   about: "Scroll down for the actual repos behind the handle.",
   interface: "Everything up here runs on a browser canvas or inside a sandboxed subprocess.",

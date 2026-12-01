@@ -1188,3 +1188,81 @@ h6 {
     font-size: inherit;
 }
 
+.trees-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 3vw, 40px);
+    margin-top: clamp(36px, 5vh, 56px);
+    border-top: 1px solid var(--rule);
+    padding-top: clamp(24px, 3.5vh, 36px);
+}
+
+.tree-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+}
+
+.tree-target {
+    color: var(--fg);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.tree-line {
+    color: var(--fg-soft);
+    font-size: 14.5px;
+    line-height: 1.55;
+    text-wrap: pretty;
+}
+
+.tree-card .link-row {
+    margin-top: auto;
+    padding-top: 4px;
+}
+
+.build-plate {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    border: 1px solid var(--rule);
+}
+
+.build-plate > div {
+    border-top: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+    padding: 12px 14px;
+}
+
+.build-plate > div:nth-child(3n + 1) {
+    border-left: 0;
+}
+
+.build-plate > div:nth-child(-n + 3) {
+    border-top: 0;
+}
+
+.build-plate dt {
+    color: var(--fg-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.build-plate dd {
+    margin-top: 3px;
+    overflow-wrap: anywhere;
+    color: var(--fg);
+    font-size: 13.5px;
+    line-height: 1.4;
+}
+
+.build-plate a {
+    color: var(--fg);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
