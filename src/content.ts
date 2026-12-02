@@ -167,8 +167,42 @@ export const deviceTrees = [
   },
 ]
 
+export const ringbuf = {
+  href: "https://github.com/rajdeep-3305/linux-ringbuf-driver",
+  lines: 677,
+  licence: "GPL-2.0",
+}
+
+export const kernelTree = {
+  href: "https://github.com/rubyx-prjkt/kernel_xiaomi_mt6877",
+  ksuHref: "https://github.com/rajdeep-3305/KernelSU-Next",
+  line: "Downstream 4.19.325-cip merges, an epoll_pwait2 backport, and KernelSU-Next / eclipse-ksu branches for MT6877.",
+}
+
 export const hooks = {
   about: "Scroll down for the actual repos behind the handle.",
   interface: "Everything up here runs on a browser canvas or inside a sandboxed subprocess.",
   platform: "Beneath the UI, most of the real time goes to binder, audio HALs, and stubborn device trees.",
+  kernel: "Past the framework, it is just C structs, wait queues, and 4.19 backports.",
 }
+
+export const pollSource = `static __poll_t ringbuf_poll(struct file *filp, poll_table *wait)
+{
+	struct ringbuf_channel *chan = filp->private_data;
+	size_t buffered;
+	__poll_t mask = 0;
+
+	if (!chan)
+		return EPOLLERR;
+
+	poll_wait(filp, &chan->read_queue, wait);
+	poll_wait(filp, &chan->write_queue, wait);
+
+	buffered = READ_ONCE(chan->count);
+	if (buffered > 0)
+		mask |= EPOLLIN | EPOLLRDNORM;
+	if (buffered < chan->capacity)
+		mask |= EPOLLOUT | EPOLLWRNORM;
+
+	return mask;
+}`

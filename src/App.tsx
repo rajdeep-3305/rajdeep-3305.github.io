@@ -3,6 +3,7 @@ import { Cat2D } from "./components/Cat2D"
 import { DepthRail } from "./components/DepthRail"
 import { ArrowDown, ArrowUpRight, Star } from "./components/Glyphs"
 import { HintLadder } from "./components/HintLadder"
+import { RingBuffer } from "./components/RingBuffer"
 import { VeyloglyphPreview } from "./components/VeyloglyphPreview"
 import {
   about,
@@ -10,7 +11,10 @@ import {
   deviceTrees,
   frameworkFixes,
   hooks,
+  kernelTree,
+  pollSource,
   portingGuides,
+  ringbuf,
   runedact,
   veyloglyph,
 } from "./content"
@@ -335,6 +339,69 @@ export default function App() {
                 </div>
               </article>
             ))}
+          </div>
+        </Section>
+
+        <Section
+          id="kernel"
+          rail="Kernel"
+          kicker="kernel"
+          titleId="kernel-title"
+          hook={hooks.kernel}
+          tone="ink"
+        >
+          <div className="section-head">
+            <h2 id="kernel-title" className="section-title" tabIndex={-1}>
+              Four ring buffers and an ageing 4.19 tree.
+            </h2>
+            <p className="section-lead">
+              On one side, a 677-line Linux character driver written from scratch for wait queues,
+              epoll, ioctl, and sysfs telemetry. On the other, keeping Xiaomi&apos;s MT6877 4.19
+              kernel moving with CIP merges and KernelSU branches.
+            </p>
+          </div>
+
+          <div className="kernel-grid">
+            <RingBuffer />
+
+            <div className="code-frame">
+              <div className="code-head">
+                <span>ringbuf_driver.c</span>
+                <span>
+                  {ringbuf.licence} · {ringbuf.lines} lines
+                </span>
+              </div>
+              <div
+                role="region"
+                aria-label="ringbuf_poll source excerpt"
+                tabIndex={0}
+                className="code-scroll"
+              >
+                <pre>
+                  <code>{pollSource}</code>
+                </pre>
+              </div>
+              <p className="code-note">
+                Lock-free snapshot: <code>chan-&gt;count</code> is read once; writes wake{" "}
+                <code>read_queue</code> and reads wake <code>write_queue</code>.
+              </p>
+            </div>
+          </div>
+
+          <div className="kernel-foot">
+            <p className="mono-note">
+              Interactive model matches <code>ringbuf_poll</code> and the 80% sysfs watermark.
+            </p>
+            <ExternalLink href={ringbuf.href}>Read linux-ringbuf-driver</ExternalLink>
+          </div>
+
+          <div className="kernel-tree">
+            <p className="mono-label">kernel_xiaomi_mt6877</p>
+            <p>{kernelTree.line}</p>
+            <div className="link-row">
+              <ExternalLink href={kernelTree.href}>MT6877 tree</ExternalLink>
+              <ExternalLink href={kernelTree.ksuHref}>KernelSU-Next fork</ExternalLink>
+            </div>
           </div>
         </Section>
 
