@@ -1662,3 +1662,123 @@ h6 {
     line-height: 1.5;
 }
 
+/* ---------------------------------------------------------------- hobbies */
+
+.hobbies-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    align-items: stretch;
+    gap: clamp(24px, 3.6vw, 48px);
+}
+
+.hobbies-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.hobby-card,
+.bookshelf {
+    border: 1px solid var(--rule);
+    background: var(--paper-2);
+    padding: clamp(18px, 2.2vw, 26px);
+}
+
+.hobby-card {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+}
+
+.hobby-title {
+    color: var(--fg);
+    font-size: clamp(20px, 1.8vw, 24px);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+}
+
+.hobby-body {
+    color: var(--fg-soft);
+    font-size: 15px;
+    line-height: 1.55;
+    text-wrap: pretty;
+}
+
+.bookshelf {
+    display: flex;
+    flex-direction: column;
+}
+
+.bookshelf-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding-bottom: 14px;
+}
+
+.books-list {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.book-row {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 6px 14px;
+    border-top: 1px solid var(--rule);
+    padding-block: 16px;
+    transition: border-color 140ms var(--ease-out);
+}
+
+.book-row:last-child {
+    padding-bottom: 2px;
+}
+
+@media (hover: hover) {
+    .book-row:hover {
+        border-color: var(--rule-strong);
+    }
+}
+
+.book-index {
+    color: var(--fg-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+}
+
+.book-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.book-author {
+    color: var(--fg);
+    font-size: clamp(17px, 1.3vw, 20px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.book-titles {
+    color: var(--fg-soft);
+    font-size: 14.5px;
+    line-height: 1.5;
+}
+
+.book-note {
+    color: var(--fg-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.5;
+}
+

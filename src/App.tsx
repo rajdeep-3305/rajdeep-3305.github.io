@@ -10,6 +10,7 @@ import {
   axionOrg,
   deviceTrees,
   frameworkFixes,
+  hobbies,
   hooks,
   kernelTree,
   pollSource,
@@ -405,6 +406,63 @@ export default function App() {
           </div>
         </Section>
 
+        <Section
+          id="hobbies"
+          rail="Hobbies"
+          kicker="offline"
+          titleId="hobbies-title"
+          hook={hooks.hobbies}
+        >
+          <div className="section-head">
+            <h2 id="hobbies-title" className="section-title" tabIndex={-1}>
+              When the terminal is closed.
+            </h2>
+            <p className="section-lead">{hobbies.lead}</p>
+          </div>
+
+          <div className="hobbies-grid">
+            <div className="hobbies-aside">
+              <article className="hobby-card">
+                <p className="mono-label">{hobbies.music.label}</p>
+                <h3 className="hobby-title">{hobbies.music.title}</h3>
+                <p className="hobby-body">{hobbies.music.line}</p>
+              </article>
+
+              <article className="hobby-card">
+                <p className="mono-label">{hobbies.cats.label}</p>
+                <h3 className="hobby-title">{hobbies.cats.title}</h3>
+                <p className="hobby-body">{hobbies.cats.line}</p>
+              </article>
+            </div>
+
+            <div className="bookshelf">
+              <div className="bookshelf-head">
+                <span className="mono-label">Reading</span>
+                <span className="mono-note">Kafka · Dostoevsky · Nietzsche</span>
+              </div>
+
+              <ul className="books-list">
+                {hobbies.reading.map((entry, index) => (
+                  <li key={entry.author} className="book-row">
+                    <span className="book-index">{String(index + 1).padStart(2, "0")}</span>
+                    <div className="book-meta">
+                      <p className="book-author">{entry.author}</p>
+                      <p className="book-titles">
+                        {entry.titles.map((title, titleIndex) => (
+                          <span key={title}>
+                            <em>{title}</em>
+                            {titleIndex < entry.titles.length - 1 ? " · " : ""}
+                          </span>
+                        ))}
+                      </p>
+                      <p className="book-note">{entry.note}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </Section>
       </main>
     </div>
   )

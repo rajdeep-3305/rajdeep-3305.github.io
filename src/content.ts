@@ -2,6 +2,7 @@ export const layers = [
   { id: "interface", label: "userspace" },
   { id: "platform", label: "framework" },
   { id: "kernel", label: "kernel" },
+  { id: "hobbies", label: "hobbies" },
 ] as const
 
 export type LayerId = (typeof layers)[number]["id"]
@@ -179,11 +180,43 @@ export const kernelTree = {
   line: "Downstream 4.19.325-cip merges, an epoll_pwait2 backport, and KernelSU-Next / eclipse-ksu branches for MT6877.",
 }
 
+export const hobbies = {
+  lead: "Away from logs and device trees, most downtime goes to songs on repeat, dense books, and cats.",
+  music: {
+    label: "Listening",
+    title: "Songs on repeat",
+    line: "There is usually music running in the background — late-night albums and long loops while tracing logs, reading, or just staring at the ceiling.",
+  },
+  cats: {
+    label: "Company",
+    title: "Cats around the desk",
+    line: "Quiet company nearby while builds compile (including the one sitting up on the cover — go boop its nose).",
+  },
+  reading: [
+    {
+      author: "Franz Kafka",
+      titles: ["The Metamorphosis", "The Trial", "The Castle"],
+      note: "Claustrophobic rooms, absurd mazes, and systems with no clear manual.",
+    },
+    {
+      author: "Fyodor Dostoevsky",
+      titles: ["Crime and Punishment", "Notes from Underground", "The Brothers Karamazov"],
+      note: "Restless monologues, guilt, and arguments that go all night.",
+    },
+    {
+      author: "Friedrich Nietzsche",
+      titles: ["Thus Spoke Zarathustra", "Beyond Good and Evil", "The Gay Science"],
+      note: "Sharp aphorisms to read slowly in small doses.",
+    },
+  ],
+}
+
 export const hooks = {
   about: "Scroll down for the actual repos behind the handle.",
   interface: "Everything up here runs on a browser canvas or inside a sandboxed subprocess.",
   platform: "Beneath the UI, most of the real time goes to binder, audio HALs, and stubborn device trees.",
   kernel: "Past the framework, it is just C structs, wait queues, and 4.19 backports.",
+  hobbies: "Past the hardware, just quiet playlists, worn paperbacks, and cats.",
 }
 
 export const pollSource = `static __poll_t ringbuf_poll(struct file *filp, poll_table *wait)

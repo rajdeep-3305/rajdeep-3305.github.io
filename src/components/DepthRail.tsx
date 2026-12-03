@@ -9,6 +9,7 @@ const stops: Array<{ id: string; key: Active }> = [
   { id: "interface", key: "interface" },
   { id: "platform", key: "platform" },
   { id: "kernel", key: "kernel" },
+  { id: "hobbies", key: "hobbies" },
   { id: "contact", key: "contact" },
 ]
 
