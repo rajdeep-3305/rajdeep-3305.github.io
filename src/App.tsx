@@ -1,4 +1,5 @@
 import { useLayoutEffect, useState, type ReactNode } from "react"
+import { AsciiField } from "./components/AsciiField"
 import { Cat2D } from "./components/Cat2D"
 import { DepthRail } from "./components/DepthRail"
 import { ArrowDown, ArrowUpRight, Star } from "./components/Glyphs"
@@ -8,6 +9,7 @@ import { VeyloglyphPreview } from "./components/VeyloglyphPreview"
 import {
   about,
   axionOrg,
+  contactLinks,
   deviceTrees,
   frameworkFixes,
   hobbies,
@@ -464,6 +466,51 @@ export default function App() {
           </div>
         </Section>
       </main>
+
+      <footer id="contact" aria-labelledby="contact-title" className="contact">
+        <div className="contact-inner">
+          <div className="contact-head">
+            <p className="kicker">reboot</p>
+            <div className="contact-title-row">
+              <h2 id="contact-title" className="contact-title" tabIndex={-1}>
+                Re­boot.
+              </h2>
+              <div className="contact-field-wrap">
+                <AsciiField shape="star" revealOnView />
+              </div>
+            </div>
+            <p className="section-lead">
+              Still breaking builds on MT6877 and digging around AOSP. Everything I ship or
+              experiment with lives on GitHub.
+            </p>
+          </div>
+
+          <ul className="contact-list">
+            {contactLinks.map((link) => (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-row"
+                >
+                  <span className="contact-label">{link.label}</span>
+                  <span className="contact-value">{link.value}</span>
+                  <ArrowUpRight className="contact-arrow" />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <div className="contact-foot">
+            <span>Rajdeep Biswas · {about.location}</span>
+            <div className="contact-foot-actions">
+              <a href="#top">Back to the top ↑</a>
+            </div>
+          </div>
+        </div>
+      </footer>
     </div>
   )
 }

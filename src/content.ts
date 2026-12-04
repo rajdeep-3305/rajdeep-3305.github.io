@@ -219,6 +219,34 @@ export const hooks = {
   hobbies: "Past the hardware, just quiet playlists, worn paperbacks, and cats.",
 }
 
+export const contactLinks = [
+  {
+    label: "GitHub",
+    value: "github.com/rajdeep-3305",
+    href: "https://github.com/rajdeep-3305",
+  },
+  {
+    label: "AxionAOSP",
+    value: "github.com/AxionAOSP",
+    href: "https://github.com/AxionAOSP",
+  },
+  {
+    label: "rubyx",
+    value: "github.com/rubyx-prjkt",
+    href: "https://github.com/rubyx-prjkt",
+  },
+  {
+    label: "Telegram",
+    value: "t.me/casanova_3305",
+    href: "https://t.me/casanova_3305",
+  },
+  {
+    label: "Source",
+    value: "github.com/rajdeep-3305/rajdeep-3305.github.io",
+    href: "https://github.com/rajdeep-3305/rajdeep-3305.github.io",
+  },
+]
+
 export const pollSource = `static __poll_t ringbuf_poll(struct file *filp, poll_table *wait)
 {
 	struct ringbuf_channel *chan = filp->private_data;
