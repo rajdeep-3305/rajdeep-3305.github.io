@@ -1930,3 +1930,136 @@ h6 {
     }
 }
 
+/* ---------------------------------------------------------------- terminal */
+
+.terminal {
+    width: min(720px, calc(100vw - 28px));
+    max-height: min(78svh, 680px);
+    margin: auto;
+    border: 1px solid rgb(242 240 235 / 24%);
+    background: var(--ink);
+    padding: 0;
+    color: var(--on-dark);
+    color-scheme: dark;
+}
+
+.terminal::backdrop {
+    background: rgb(17 16 14 / 74%);
+}
+
+.terminal-panel {
+    display: flex;
+    max-height: inherit;
+    flex-direction: column;
+}
+
+.terminal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 1px solid rgb(242 240 235 / 18%);
+    padding: 6px 8px 6px 16px;
+    color: var(--on-dark-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.terminal-close {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 8px 12px;
+    color: var(--on-dark);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.terminal-log {
+    display: flex;
+    overflow: auto;
+    flex-direction: column;
+    gap: 2px;
+    padding: 16px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.55;
+    overscroll-behavior: contain;
+}
+
+.terminal-line {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.terminal-boot,
+.terminal-muted {
+    color: var(--on-dark-muted);
+}
+
+.terminal-cmd {
+    color: var(--on-dark);
+}
+
+.terminal-out {
+    color: #d6d2c9;
+}
+
+.terminal-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid rgb(242 240 235 / 18%);
+    padding: 4px 16px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    transition:
+        border-color 140ms var(--ease-out),
+        background-color 140ms var(--ease-out);
+}
+
+.terminal-form:focus-within {
+    border-top-color: rgb(242 240 235 / 56%);
+    background: rgb(242 240 235 / 3%);
+}
+
+.terminal-prompt {
+    flex: none;
+    color: var(--on-dark-muted);
+}
+
+.terminal-input {
+    width: 100%;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--on-dark);
+    font: inherit;
+    outline: none;
+}
+
+.terminal-input:focus-visible {
+    outline: none;
+}
+
+@media (max-width: 767px) {
+    .terminal {
+        width: calc(100vw - 20px);
+        max-height: 82svh;
+    }
+
+    .terminal-log {
+        font-size: 12px;
+    }
+
+    .terminal-form {
+        font-size: 12px;
+    }
+}
+

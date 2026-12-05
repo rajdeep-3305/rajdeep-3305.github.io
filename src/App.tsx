@@ -5,6 +5,7 @@ import { DepthRail } from "./components/DepthRail"
 import { ArrowDown, ArrowUpRight, Star } from "./components/Glyphs"
 import { HintLadder } from "./components/HintLadder"
 import { RingBuffer } from "./components/RingBuffer"
+import { ConsoleButton, Terminal } from "./components/Terminal"
 import { VeyloglyphPreview } from "./components/VeyloglyphPreview"
 import {
   about,
@@ -21,7 +22,6 @@ import {
   runedact,
   veyloglyph,
 } from "./content"
-
 
 function ExternalLink({
   href,
@@ -84,9 +84,10 @@ function Section({
     </section>
   )
 }
-export default function App() {
-  const [openNotes, setOpenNotes] = useState<Record<string, boolean>>({})
 
+export default function App() {
+  const [terminalOpen, setTerminalOpen] = useState(false)
+  const [openNotes, setOpenNotes] = useState<Record<string, boolean>>({})
 
   const allNotesOpen = frameworkFixes.every((fix) => openNotes[fix.href])
 
@@ -118,6 +119,7 @@ export default function App() {
     window.addEventListener("hashchange", onHash)
     return () => window.removeEventListener("hashchange", onHash)
   }, [])
+
   return (
     <div id="top">
       <a className="skip-link" href="#main">
@@ -152,6 +154,7 @@ export default function App() {
           <div className="cover-foot">
             <p className="cover-note">{about.quote}</p>
             <div className="cover-actions">
+              <ConsoleButton onOpen={() => setTerminalOpen(true)} />
               <a className="cover-start" href="#about">
                 Scroll down
                 <ArrowDown className="cover-start-arrow" />
@@ -506,11 +509,18 @@ export default function App() {
           <div className="contact-foot">
             <span>Rajdeep Biswas · {about.location}</span>
             <div className="contact-foot-actions">
+              <ConsoleButton onOpen={() => setTerminalOpen(true)} />
               <a href="#top">Back to the top ↑</a>
             </div>
           </div>
         </div>
       </footer>
+
+      <Terminal
+        open={terminalOpen}
+        onOpen={() => setTerminalOpen(true)}
+        onClose={() => setTerminalOpen(false)}
+      />
     </div>
   )
 }
