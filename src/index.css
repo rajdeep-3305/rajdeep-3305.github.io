@@ -1102,6 +1102,16 @@ h6 {
     text-decoration: none;
 }
 
+.proof-name {
+    overflow-wrap: anywhere;
+}
+
+.proof-stat {
+    display: inline-flex;
+    gap: 10px;
+    white-space: nowrap;
+}
+
 .proof-diff {
     color: var(--fg-muted);
     font-size: var(--fs-label);

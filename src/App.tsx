@@ -361,8 +361,11 @@ export default function App() {
                       className="proof-row"
                     >
                       <span className="proof-repo">
-                        {fix.repo} <span className="proof-pr">{fix.pr}</span>
-                        <span className="proof-diff">{fix.diff}</span>
+                        <span className="proof-name">{fix.repo}</span>{" "}
+                        <span className="proof-stat">
+                          <span className="proof-pr">{fix.pr}</span>{" "}
+                          <span className="proof-diff">{fix.diff}</span>
+                        </span>
                       </span>
                       <span className="proof-line">{fix.line}</span>
                       <ArrowUpRight className="proof-arrow" />
