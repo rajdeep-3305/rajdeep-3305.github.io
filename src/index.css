@@ -2768,3 +2768,318 @@ h6 {
     }
 }
 
+/* ---------------------------------------------------------------- contrast */
+
+@media (prefers-contrast: more) {
+    :root {
+        --line: rgb(27 26 23 / 34%);
+        --line-strong: rgb(27 26 23 / 58%);
+        --ink-muted: #3d3a33;
+    }
+
+    .tone-ink {
+        --rule: rgb(242 240 235 / 34%);
+        --rule-strong: rgb(242 240 235 / 62%);
+        --fg-muted: #ddd8cf;
+    }
+
+    .depth {
+        --depth-line: var(--line-strong);
+    }
+
+    .depth[data-tone="ink"] {
+        --depth-line: rgb(242 240 235 / 42%);
+    }
+
+    .text-link,
+    .contact-row {
+        text-decoration-thickness: 2px;
+    }
+}
+
+/* ---------------------------------------------------------------- forced colors */
+
+@media (forced-colors: active) {
+    .depth,
+    .ladder,
+    .ringbuf,
+    .code-frame,
+    .terminal,
+    .veylo-figure,
+    .contact-row,
+    .build-plate,
+    .proof,
+    .hobby-card,
+    .bookshelf {
+        border-color: CanvasText;
+    }
+
+    .depth-link[aria-current],
+    .depth-reboot[aria-current] {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+    }
+
+    .rb-slot {
+        background: Canvas;
+        border: 1px solid CanvasText;
+    }
+
+    .rb-slot.is-filled {
+        border: 2px solid CanvasText;
+        background: Highlight;
+    }
+
+    .rb-slot[data-head="true"]::before,
+    .rb-slot[data-tail="true"]::after {
+        background: CanvasText;
+    }
+
+    .rb-channel,
+    .veylo-chip,
+    .proof-toggle-all,
+    .proof-note-btn {
+        border-color: CanvasText;
+        background: ButtonFace;
+        color: ButtonText;
+    }
+
+    .rb-channel[aria-pressed="true"],
+    .veylo-chip[aria-pressed="true"] {
+        border-color: Highlight;
+        outline: 2px solid Highlight;
+        outline-offset: -3px;
+    }
+
+    .ladder-action,
+    .rb-controls button,
+    .veylo-ripple,
+    .console-trigger,
+    .terminal-close {
+        border: 1px solid ButtonText;
+        background: ButtonFace;
+        color: ButtonText;
+    }
+
+    .rb-controls .rb-reset {
+        border-color: ButtonText;
+        color: ButtonText;
+    }
+
+    .ladder-action:focus-visible,
+    .rb-controls button:focus-visible,
+    .veylo-chip:focus-visible,
+    .veylo-ripple:focus-visible,
+    .console-trigger:focus-visible,
+    .terminal-close:focus-visible {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+    }
+}
+
+/* ---------------------------------------------------------------- touch */
+
+@media (pointer: coarse) {
+    .text-link,
+    .build-plate a,
+    .depth-link,
+    .depth-reboot,
+    .console-trigger,
+    .contact-foot a,
+    .proof-note-btn,
+    .proof-toggle-all {
+        min-height: 44px;
+    }
+
+    .proof-note-btn {
+        min-width: 44px;
+    }
+
+    .build-plate a {
+        display: inline-flex;
+        align-items: center;
+    }
+}
+
+/* ---------------------------------------------------------------- print */
+
+@media print {
+    @page {
+        size: A4;
+        margin: 14mm;
+    }
+
+    html,
+    body {
+        background: #fff !important;
+        color: #000 !important;
+        font-size: 9.5pt;
+    }
+
+    .depth,
+    .skip-link,
+    .console-trigger,
+    .terminal,
+    .cover-field-wrap,
+    .cover-actions,
+    .veylo-figure,
+    .section-rail,
+    .section-hook,
+    .ladder,
+    .ringbuf,
+    .proof-toggle-all,
+    .proof-note-btn,
+    .contact-field-wrap,
+    .contact-foot-actions {
+        display: none !important;
+    }
+
+    .cover {
+        min-height: 0;
+        border-bottom: 1px solid #000;
+        background: #fff;
+        color: #000;
+    }
+
+    .cover-inner {
+        min-height: 0;
+        max-width: none;
+        padding: 0 0 4mm;
+    }
+
+    .cover-main {
+        display: block;
+        padding: 2mm 0 0;
+    }
+
+    .cover-title {
+        max-width: none;
+        font-size: 20pt;
+        line-height: 1.05;
+    }
+
+    .cover-sub,
+    .cover-note {
+        color: #000;
+        font-size: 9pt;
+    }
+
+    .section,
+    .tone-ink {
+        --fg: #000;
+        --fg-soft: #000;
+        --fg-muted: #000;
+        --rule: #000;
+        --rule-strong: #000;
+        display: block;
+        border-top: 1px solid #000;
+        background: #fff;
+        color: #000;
+        padding: 4mm 0;
+    }
+
+    .section-body,
+    .section-inner {
+        max-width: none;
+        padding: 0;
+    }
+
+    .section-head,
+    .about-grid,
+    .feature,
+    .notes-strip,
+    .trees-grid,
+    .kernel-grid,
+    .hobbies-grid {
+        display: block;
+    }
+
+    .section-title,
+    .about-grid .section-title {
+        max-width: none;
+        font-size: 13pt;
+    }
+
+    .section-lead,
+    .feature-copy > p:not(.mono-label):not(.mono-note),
+    .notes-item > p:not(.mono-label),
+    .tree-line,
+    .kernel-tree p:not(.mono-label),
+    .hobby-body,
+    .book-titles,
+    .book-note {
+        max-width: none;
+        color: #000;
+        font-size: 9pt;
+        line-height: 1.4;
+    }
+
+    .build-plate {
+        margin-top: 3mm;
+    }
+
+    .proof-line-wrap {
+        display: block;
+    }
+
+    .proof-row {
+        display: flex;
+        gap: 4mm;
+        break-inside: avoid;
+        padding: 1.5mm 0;
+    }
+
+    .proof-repo {
+        flex: none;
+        width: 58mm;
+        color: #000;
+    }
+
+    .proof-arrow,
+    .text-link-arrow,
+    .contact-arrow {
+        display: none;
+    }
+
+    .code-frame {
+        margin-top: 3mm;
+        border: 1px solid #000;
+        background: #fff;
+        color: #000;
+    }
+
+    .code-head,
+    .code-note,
+    .code-note code {
+        border-color: #000;
+        color: #000;
+    }
+
+    .notes-item + .notes-item,
+    .tree-card + .tree-card {
+        margin-top: 3mm;
+    }
+
+    .contact {
+        border-top: 1px solid #000;
+        background: #fff;
+        color: #000;
+        padding-top: 4mm;
+    }
+
+    .contact-inner {
+        display: block;
+        min-height: 0;
+        max-width: none;
+        padding: 0;
+    }
+
+    .contact-title {
+        font-size: 16pt;
+    }
+
+    .contact-row {
+        min-height: 0;
+        padding: 1.5mm 0;
+    }
+}
