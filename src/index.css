@@ -76,6 +76,10 @@ h6 {
     --rail: clamp(188px, 17vw, 310px);
     --depth: 72px;
     --max: 1240px;
+
+    --fs-label: 12px;
+    --fs-small: 14px;
+    --fs-body: 16px;
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
@@ -166,7 +170,7 @@ h6 {
     background: var(--ink);
     padding: 0 16px;
     color: var(--paper);
-    font-size: 14px;
+    font-size: var(--fs-small);
     line-height: 1;
     transition: transform 140ms ease;
 }
@@ -252,7 +256,7 @@ h6 {
     padding: 4px 2px;
     color: var(--depth-fg);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     line-height: 1;
     letter-spacing: 0.12em;
     text-decoration: none;
@@ -282,7 +286,7 @@ h6 {
     padding: 6px 2px;
     color: var(--depth-fg);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--fs-label);
     line-height: 1;
     letter-spacing: 0.08em;
     text-decoration: none;
@@ -337,7 +341,7 @@ h6 {
     gap: 8px 24px;
     color: var(--on-dark-muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     line-height: 1.4;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -360,7 +364,7 @@ h6 {
     margin-bottom: clamp(14px, 2.4vh, 22px);
     color: var(--on-dark-muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     line-height: 1.4;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -379,7 +383,7 @@ h6 {
     max-width: 36ch;
     margin-top: clamp(20px, 3vh, 30px);
     color: var(--on-dark-muted);
-    font-size: clamp(15px, 1.15vw, 18px);
+    font-size: clamp(var(--fs-body), 1.15vw, 18px);
     line-height: 1.5;
     text-wrap: pretty;
 }
@@ -423,7 +427,7 @@ h6 {
     padding: 4px 12px;
     color: var(--on-dark-muted);
     font-family: var(--font-mono);
-    font-size: 11.5px;
+    font-size: var(--fs-label);
     line-height: 1;
     letter-spacing: 0.04em;
     cursor: pointer;
@@ -473,7 +477,7 @@ h6 {
     max-width: 52ch;
     color: var(--on-dark-muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     line-height: 1.5;
 }
 
@@ -483,7 +487,7 @@ h6 {
     align-items: center;
     gap: 12px;
     color: var(--on-dark);
-    font-size: 14px;
+    font-size: var(--fs-small);
     font-weight: 500;
     line-height: 1.2;
     text-decoration: none;
@@ -511,7 +515,7 @@ h6 {
     padding: 8px 14px;
     color: var(--on-dark);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     line-height: 1;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -536,7 +540,7 @@ h6 {
 
 .console-key {
     color: var(--on-dark-muted);
-    font-size: 13px;
+    font-size: var(--fs-small);
 }
 
 .contact .console-trigger {
@@ -617,7 +621,7 @@ h6 {
     margin-bottom: clamp(20px, 3vh, 32px);
     color: var(--fg-muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     line-height: 1.4;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -659,7 +663,7 @@ h6 {
     padding-top: 16px;
     color: var(--fg-muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     line-height: 1.5;
     letter-spacing: 0.02em;
 }
@@ -676,7 +680,7 @@ h6 {
 .mono-label {
     color: var(--fg-muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     line-height: 1.4;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -685,7 +689,7 @@ h6 {
 .mono-note {
     color: var(--fg-muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     line-height: 1.6;
 }
 
@@ -699,7 +703,7 @@ h6 {
     border-bottom: 1px solid var(--rule-strong);
     padding-bottom: 2px;
     color: var(--fg);
-    font-size: 14px;
+    font-size: var(--fs-small);
     font-weight: 500;
     line-height: 1.4;
     text-decoration: none;
@@ -815,7 +819,7 @@ h6 {
     padding: 4px 10px;
     color: var(--fg);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
@@ -828,7 +832,7 @@ h6 {
     padding: 4px 11px;
     color: var(--fg-muted);
     font-family: var(--font-mono);
-    font-size: 11.5px;
+    font-size: var(--fs-label);
     line-height: 1;
     cursor: pointer;
     transition:
@@ -874,7 +878,7 @@ h6 {
 .notes-item > p:not(.mono-label) {
     max-width: 44ch;
     color: var(--fg-soft);
-    font-size: 15px;
+    font-size: var(--fs-body);
     line-height: 1.55;
     text-wrap: pretty;
 }
@@ -890,7 +894,7 @@ h6 {
 .feature-copy > p:not(.mono-label):not(.mono-note) {
     max-width: 52ch;
     color: var(--fg-soft);
-    font-size: clamp(15px, 1.15vw, 18px);
+    font-size: clamp(var(--fs-body), 1.15vw, 18px);
     line-height: 1.62;
     text-wrap: pretty;
 }
@@ -919,7 +923,7 @@ h6 {
     gap: 16px;
     color: var(--fg-muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     line-height: 1.4;
 }
 
@@ -932,7 +936,7 @@ h6 {
 .ladder-problem p {
     margin-top: 6px;
     color: var(--fg-soft);
-    font-size: 14.5px;
+    font-size: var(--fs-small);
     line-height: 1.5;
 }
 
@@ -942,7 +946,7 @@ h6 {
     padding-top: 14px;
     color: var(--fg-muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     line-height: 1.5;
 }
 
@@ -965,7 +969,7 @@ h6 {
 .ladder-level {
     color: var(--fg-muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     line-height: 1.4;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -977,7 +981,7 @@ h6 {
 
 .ladder-item p {
     color: var(--fg-soft);
-    font-size: 14.5px;
+    font-size: var(--fs-small);
     line-height: 1.5;
 }
 
@@ -997,7 +1001,7 @@ h6 {
     background: var(--fg);
     padding: 8px 18px;
     color: var(--bg);
-    font-size: 14px;
+    font-size: var(--fs-small);
     font-weight: 600;
     letter-spacing: -0.01em;
     cursor: pointer;
@@ -1016,7 +1020,7 @@ h6 {
 .ladder-note {
     color: var(--fg-muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
 }
 
 @keyframes ladder-in {
@@ -1044,7 +1048,7 @@ h6 {
     padding-block: 10px;
     color: var(--fg-muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     line-height: 1.4;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -1057,7 +1061,7 @@ h6 {
     padding: 2px 11px;
     color: var(--fg-muted);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--fs-label);
     letter-spacing: 0.06em;
     text-transform: uppercase;
     cursor: pointer;
@@ -1100,7 +1104,7 @@ h6 {
 
 .proof-diff {
     color: var(--fg-muted);
-    font-size: 11px;
+    font-size: var(--fs-label);
 }
 
 .proof-note-btn {
@@ -1113,7 +1117,7 @@ h6 {
     border-radius: 999px;
     color: var(--fg-muted);
     font-family: var(--font-mono);
-    font-size: 14px;
+    font-size: var(--fs-small);
     line-height: 1;
     cursor: pointer;
     transition:
@@ -1133,7 +1137,7 @@ h6 {
     padding: 0 44px 14px 0;
     color: var(--fg-soft);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     line-height: 1.6;
 }
 
@@ -1152,7 +1156,7 @@ h6 {
     overflow-wrap: anywhere;
     color: var(--fg-muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     line-height: 1.5;
 }
 
@@ -1161,7 +1165,7 @@ h6 {
 }
 
 .proof-line {
-    font-size: clamp(14.5px, 1.05vw, 16px);
+    font-size: clamp(var(--fs-small), 1.05vw, var(--fs-body));
     line-height: 1.5;
 }
 
@@ -1175,7 +1179,7 @@ h6 {
 .count-line {
     margin-top: 20px;
     color: var(--fg-soft);
-    font-size: 14.5px;
+    font-size: var(--fs-small);
     line-height: 1.6;
 }
 
@@ -1207,14 +1211,14 @@ h6 {
 
 .tree-target {
     color: var(--fg);
-    font-size: 15px;
+    font-size: var(--fs-body);
     font-weight: 500;
     line-height: 1.35;
 }
 
 .tree-line {
     color: var(--fg-soft);
-    font-size: 14.5px;
+    font-size: var(--fs-small);
     line-height: 1.55;
     text-wrap: pretty;
 }
@@ -1248,7 +1252,7 @@ h6 {
 .build-plate dt {
     color: var(--fg-muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     line-height: 1.4;
 }
 
@@ -1256,7 +1260,7 @@ h6 {
     margin-top: 3px;
     overflow-wrap: anywhere;
     color: var(--fg);
-    font-size: 13.5px;
+    font-size: var(--fs-small);
     line-height: 1.4;
 }
 
@@ -1297,7 +1301,7 @@ h6 {
     gap: 16px;
     color: var(--fg-muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     line-height: 1.4;
 }
 
@@ -1313,7 +1317,7 @@ h6 {
     padding: 3px 10px;
     color: var(--fg-muted);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--fs-label);
     line-height: 1;
     cursor: pointer;
     transition:
@@ -1336,7 +1340,7 @@ h6 {
     overflow-x: auto;
     color: var(--fg-soft);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     line-height: 1.55;
     font-variant-numeric: tabular-nums;
 }
@@ -1359,7 +1363,7 @@ h6 {
     padding: 8px 10px;
     color: var(--fg-muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     line-height: 1.2;
     cursor: pointer;
     transition:
@@ -1438,7 +1442,7 @@ h6 {
     margin-top: 6px;
     color: var(--fg-muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     line-height: 1.4;
 }
 
@@ -1482,7 +1486,7 @@ h6 {
     padding-top: 10px;
     color: var(--fg-muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     line-height: 1.4;
     font-variant-numeric: tabular-nums;
 }
@@ -1501,7 +1505,7 @@ h6 {
     background: transparent;
     padding: 7px 16px;
     color: var(--fg);
-    font-size: 13.5px;
+    font-size: var(--fs-small);
     font-weight: 500;
     cursor: pointer;
     transition:
@@ -1536,7 +1540,7 @@ h6 {
     padding-top: 12px;
     color: var(--fg-muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     line-height: 1.5;
 }
 
@@ -1560,7 +1564,7 @@ h6 {
     padding-top: 14px;
     color: var(--fg-muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     line-height: 1.5;
 }
 
@@ -1595,7 +1599,7 @@ h6 {
     padding: 12px 16px;
     color: var(--on-dark-muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     line-height: 1.4;
 }
 
@@ -1614,7 +1618,7 @@ h6 {
     margin: 0;
     padding: 16px 18px 20px;
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     line-height: 1.65;
     tab-size: 4;
 }
@@ -1629,7 +1633,7 @@ h6 {
     padding: 10px 16px 12px;
     color: var(--on-dark-muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     line-height: 1.5;
 }
 
@@ -1658,7 +1662,7 @@ h6 {
 
 .kernel-tree p:not(.mono-label) {
     color: var(--fg-soft);
-    font-size: 15px;
+    font-size: var(--fs-body);
     line-height: 1.5;
 }
 
@@ -1702,7 +1706,7 @@ h6 {
 
 .hobby-body {
     color: var(--fg-soft);
-    font-size: 15px;
+    font-size: var(--fs-body);
     line-height: 1.55;
     text-wrap: pretty;
 }
@@ -1750,7 +1754,7 @@ h6 {
 .book-index {
     color: var(--fg-muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     line-height: 1.4;
     font-variant-numeric: tabular-nums;
 }
@@ -1771,14 +1775,14 @@ h6 {
 
 .book-titles {
     color: var(--fg-soft);
-    font-size: 14.5px;
+    font-size: var(--fs-small);
     line-height: 1.5;
 }
 
 .book-note {
     color: var(--fg-muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     line-height: 1.5;
 }
 
@@ -1873,7 +1877,7 @@ h6 {
     overflow-wrap: anywhere;
     color: var(--ink-muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     line-height: 1.4;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -1904,7 +1908,7 @@ h6 {
     padding-top: 16px;
     color: var(--ink-muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     line-height: 1.5;
 }
 
@@ -1962,7 +1966,7 @@ h6 {
     padding: 6px 8px 6px 16px;
     color: var(--on-dark-muted);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     line-height: 1.4;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -1975,7 +1979,7 @@ h6 {
     padding: 8px 12px;
     color: var(--on-dark);
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--fs-label);
     letter-spacing: 0.06em;
     text-transform: uppercase;
     cursor: pointer;
@@ -1988,7 +1992,7 @@ h6 {
     gap: 2px;
     padding: 16px;
     font-family: var(--font-mono);
-    font-size: 13px;
+    font-size: var(--fs-small);
     line-height: 1.55;
     overscroll-behavior: contain;
 }
@@ -2018,7 +2022,7 @@ h6 {
     border-top: 1px solid rgb(242 240 235 / 18%);
     padding: 4px 16px;
     font-family: var(--font-mono);
-    font-size: 13px;
+    font-size: var(--fs-small);
     transition:
         border-color 140ms var(--ease-out),
         background-color 140ms var(--ease-out);
@@ -2055,11 +2059,11 @@ h6 {
     }
 
     .terminal-log {
-        font-size: 12px;
+        font-size: var(--fs-label);
     }
 
     .terminal-form {
-        font-size: 12px;
+        font-size: var(--fs-label);
     }
 }
 
@@ -2164,7 +2168,7 @@ h6 {
         min-height: 44px;
         align-items: center;
         padding: 12px 2px;
-        font-size: clamp(10px, 2.75vw, 12px);
+        font-size: var(--fs-label);
         letter-spacing: 0.03em;
         writing-mode: horizontal-tb;
     }
@@ -2179,7 +2183,7 @@ h6 {
         gap: 4px;
         min-height: 44px;
         padding: 0 4px;
-        font-size: clamp(10px, 2.75vw, 12px);
+        font-size: var(--fs-label);
         letter-spacing: 0.03em;
     }
 
@@ -2268,7 +2272,7 @@ h6 {
 
     .section-lead {
         max-width: 54ch;
-        font-size: 16px;
+        font-size: var(--fs-body);
     }
 
     .about-copy {
@@ -2303,7 +2307,7 @@ h6 {
 
     .proof-repo {
         grid-column: 1;
-        font-size: 12px;
+        font-size: var(--fs-label);
     }
 
     .proof-line {
@@ -2400,7 +2404,7 @@ h6 {
     }
 
     .cover-top {
-        font-size: 12px;
+        font-size: var(--fs-label);
     }
 
     .cover-title {
@@ -2408,7 +2412,7 @@ h6 {
     }
 
     .cover-sub {
-        font-size: 15px;
+        font-size: var(--fs-body);
     }
 
     .cover-field-wrap {
@@ -2439,7 +2443,7 @@ h6 {
     }
 
     .section-lead {
-        font-size: 15px;
+        font-size: var(--fs-body);
     }
 
     .section-hook {
@@ -2465,12 +2469,12 @@ h6 {
     }
 
     .ladder-head {
-        font-size: 12px;
+        font-size: var(--fs-label);
     }
 
     .ladder-problem p,
     .ladder-item p {
-        font-size: 14px;
+        font-size: var(--fs-small);
     }
 
     .ladder-item {
@@ -2484,15 +2488,15 @@ h6 {
     }
 
     .proof-head {
-        font-size: 12px;
+        font-size: var(--fs-label);
     }
 
     .count-line {
-        font-size: 14px;
+        font-size: var(--fs-small);
     }
 
     .build-plate dd {
-        font-size: 13px;
+        font-size: var(--fs-small);
     }
 
     .ringbuf {
@@ -2505,7 +2509,7 @@ h6 {
 
     .rb-channel {
         padding: 7px 8px;
-        font-size: 12px;
+        font-size: var(--fs-label);
     }
 
     .rb-strip {
@@ -2517,7 +2521,7 @@ h6 {
     .rb-readout,
     .rb-poll,
     .rb-note {
-        font-size: 12px;
+        font-size: var(--fs-label);
     }
 
     .rb-controls button {
@@ -2526,16 +2530,16 @@ h6 {
 
     .code-head {
         padding: 11px 13px;
-        font-size: 12px;
+        font-size: var(--fs-label);
     }
 
     .code-scroll pre {
         padding: 14px;
-        font-size: 11.5px;
+        font-size: var(--fs-label);
     }
 
     .kernel-tree p:not(.mono-label) {
-        font-size: 14.5px;
+        font-size: var(--fs-small);
     }
 
     .contact-inner {
@@ -2553,11 +2557,11 @@ h6 {
     }
 
     .contact-value {
-        font-size: clamp(15px, 4.4vw, 19px);
+        font-size: clamp(var(--fs-body), 4.4vw, 19px);
     }
 
     .contact-foot {
-        font-size: 12px;
+        font-size: var(--fs-label);
     }
 }
 
@@ -2573,12 +2577,12 @@ h6 {
     }
 
     .depth-link {
-        font-size: 11px;
+        font-size: var(--fs-label);
         letter-spacing: 0.03em;
     }
 
     .depth-reboot {
-        font-size: 11px;
+        font-size: var(--fs-label);
     }
 }
 
@@ -2601,7 +2605,7 @@ h6 {
     }
 
     .section-lead {
-        font-size: 14.5px;
+        font-size: var(--fs-small);
     }
 
     .rail-title {
@@ -2613,7 +2617,7 @@ h6 {
     }
 
     .contact-value {
-        font-size: 14.5px;
+        font-size: var(--fs-small);
     }
 }
 
@@ -2698,7 +2702,7 @@ h6 {
 
     .cover-sub {
         margin-top: 6px;
-        font-size: 12px;
+        font-size: var(--fs-label);
     }
 
     .cover-note {
