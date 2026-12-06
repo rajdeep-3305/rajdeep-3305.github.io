@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#eeece7" />
+    <title>404 — Rajdeep Biswas</title>
+    <style>
+      :root {
+        --paper: #eeece7;
+        --paper-2: #f6f4ef;
+        --ink: #1b1a17;
+        --ink-soft: #34322c;
+        --ink-muted: #5c5952;
+        --line: rgb(27 26 23 / 16%);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        min-height: 100svh;
+        margin: 0;
+        background: var(--paper);
+      }
+
+      ::selection {
+        background: var(--ink);
+        color: var(--paper-2);
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+      }
+
+      .page {
+        display: grid;
+        min-height: 100vh;
+        min-height: 100svh;
+        grid-template-rows: auto 1fr auto;
+        padding: env(safe-area-inset-top) clamp(20px, 6vw, 88px) 0;
+      }
+
+      .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        border-bottom: 1px solid var(--line);
+        padding-block: 22px;
+      }
+
+      .brand {
+        color: var(--ink);
+        font-size: 15px;
+        font-weight: 650;
+        letter-spacing: -0.035em;
+        text-decoration: none;
+      }
+
+      .bar span {
+        color: var(--ink-muted);
+        font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .body {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        max-width: 660px;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding-block: clamp(56px, 12vh, 140px);
+      }
+
+      .eyebrow {
+        margin: 0 0 18px;
+        color: var(--ink-muted);
+        font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(54px, 9.4vw, 138px);
+        font-weight: 400;
+        line-height: 0.9;
+        letter-spacing: -0.065em;
+      }
+
+      h1 strong {
+        font-weight: 650;
+      }
+
+      .copy {
+        max-width: 44ch;
+        margin: clamp(24px, 4vh, 36px) 0 0;
+        color: var(--ink-soft);
+        font-size: clamp(15px, 1.4vw, 18px);
+        line-height: 1.6;
+        text-wrap: pretty;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px 26px;
+        margin-top: clamp(28px, 4.6vh, 44px);
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid var(--ink);
+        border-radius: 999px;
+        background: var(--ink);
+        padding: 10px 24px;
+        color: var(--paper-2);
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        text-decoration: none;
+        transition: background-color 160ms ease, color 160ms ease;
+      }
+
+      .link {
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: underline;
+        text-decoration-color: rgb(27 26 23 / 32%);
+        text-underline-offset: 3px;
+      }
+
+      @media (hover: hover) {
+        .button:hover {
+          background: transparent;
+          color: var(--ink);
+        }
+
+        .link:hover {
+          text-decoration-color: var(--ink);
+        }
+      }
+
+      .star {
+        position: fixed;
+        top: 52%;
+        right: clamp(-90px, -2vw, -20px);
+        z-index: 1;
+        width: clamp(300px, 42vw, 680px);
+        height: auto;
+        transform: translateY(-50%);
+        color: rgb(27 26 23 / 9%);
+        pointer-events: none;
+      }
+
+      .foot {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px 24px;
+        border-top: 1px solid var(--line);
+        padding-block: 20px;
+        color: var(--ink-muted);
+        font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+        font-size: 12px;
+        line-height: 1.4;
+      }
+
+      @media (max-width: 640px) {
+        .star {
+          top: 28%;
+          right: -34%;
+          width: min(78vw, 340px);
+          transform: none;
+        }
+
+        .body {
+          justify-content: flex-end;
+          padding-bottom: 64px;
+        }
+
+        h1 {
+          font-size: clamp(52px, 15vw, 78px);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .button {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="bar">
+        <a class="brand" href="/">rajdeep biswas.</a>
+        <span>404</span>
+      </header>
+
+      <div class="body">
+        <p class="eyebrow">Not in the stack</p>
+        <h1>This page<br /><strong>is missing.</strong></h1>
+        <p class="copy">
+          The link may be old, or the page may have moved. Everything still starts at the same
+          address.
+        </p>
+        <div class="actions">
+          <a class="button" href="/">Back to the top</a>
+          <a class="link" href="/#contact">Links</a>
+        </div>
+      </div>
+
+      <svg class="star" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <path
+          d="M50 0C50.9 33.7 66.3 49.1 100 50C66.3 50.9 50.9 66.3 50 100C49.1 66.3 33.7 50.9 0 50C33.7 49.1 49.1 33.7 50 0Z"
+          fill="currentColor"
+        />
+      </svg>
+
+      <footer class="foot">
+        <span>Rajdeep Biswas · Kolkata, India</span>
+        <span>@rajdeep-3305</span>
+      </footer>
+    </main>
+  </body>
+</html>
