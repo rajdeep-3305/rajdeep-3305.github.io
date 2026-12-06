@@ -199,7 +199,10 @@ export default function App() {
                 I build where Android meets the kernel.
               </h1>
               <p className="cover-sub">
-                @AxionAOSP · device &amp; kernel trees · Linux C drivers · browser tools
+                <span className="nowrap">@AxionAOSP ·</span>{" "}
+                <span className="nowrap">device &amp; kernel trees ·</span>{" "}
+                <span className="nowrap">Linux C drivers ·</span>{" "}
+                <span className="nowrap">browser tools</span>
               </p>
             </div>
 
