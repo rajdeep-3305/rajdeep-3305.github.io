@@ -84,7 +84,7 @@ h6 {
         background: var(--paper);
         font-family: var(--font-sans);
         -webkit-text-size-adjust: 100%;
-        scroll-behavior: auto;
+        scroll-behavior: smooth;
         scroll-padding-top: 0;
     }
 

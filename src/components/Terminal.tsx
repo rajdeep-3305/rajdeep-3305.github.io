@@ -144,8 +144,8 @@ export function Terminal({ open, onOpen, onClose }: { open: boolean; onOpen: () 
     window.setTimeout(() => {
       const target = document.getElementById(id)
       if (!target) return
-      target.scrollIntoView({ block: "start" })
-      target.querySelector<HTMLElement>("h1, h2")?.focus({ preventScroll: true })
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      target.scrollIntoView({ block: "start", behavior: reduce ? "instant" : "smooth" })
     }, 80)
   }
 

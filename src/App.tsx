@@ -101,23 +101,80 @@ export default function App() {
   }
 
   useLayoutEffect(() => {
-    const scrollToHash = (smooth: boolean) => {
-      const id = window.location.hash.slice(1)
-      if (!id) return
-      const target = document.getElementById(id)
-      if (!target) return
-      const margin = Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0
-      const top = target.getBoundingClientRect().top + window.scrollY - margin
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      window.scrollTo({ top, behavior: smooth && !reduce ? "smooth" : "instant" })
+    const prefersReducedMotion = () =>
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+    const focusAfterScroll = (target: HTMLElement) => {
       const heading = target.querySelector<HTMLElement>("h1, h2")
       ;(heading ?? target).focus({ preventScroll: true })
     }
 
+    const scrollToTarget = (id: string, smooth: boolean, moveFocus: boolean) => {
+      const target = document.getElementById(id)
+      if (!target) return
+      const margin = Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0
+      const top = id === "top" ? 0 : target.getBoundingClientRect().top + window.scrollY - margin
+      const animate = smooth && !prefersReducedMotion()
+      window.scrollTo({ top, behavior: animate ? "smooth" : "instant" })
+
+      if (!moveFocus) return
+      if (!animate) {
+        focusAfterScroll(target)
+        return
+      }
+      // Defer focus until smooth scroll finishes so mobile browsers do not abort scrolling
+      let done = false
+      const finish = () => {
+        if (done) return
+        done = true
+        window.removeEventListener("scrollend", finish)
+        focusAfterScroll(target)
+      }
+      window.addEventListener("scrollend", finish, { once: true })
+      window.setTimeout(finish, 700)
+    }
+
+    const scrollToHash = (smooth: boolean) => {
+      const id = window.location.hash.slice(1)
+      if (!id) return
+      scrollToTarget(id, smooth, true)
+    }
+
+    const onAnchorClick = (event: MouseEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return
+      }
+      const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="#"]')
+      if (!link) return
+      const id = link.getAttribute("href")?.slice(1)
+      if (!id || !document.getElementById(id)) return
+
+      event.preventDefault()
+      if (id === "top") {
+        if (window.location.hash) {
+          window.history.pushState(null, "", window.location.pathname + window.location.search)
+        }
+      } else if (window.location.hash !== `#${id}`) {
+        window.history.pushState(null, "", `#${id}`)
+      }
+      scrollToTarget(id, true, event.detail === 0)
+    }
+
     scrollToHash(false)
     const onHash = () => scrollToHash(true)
+    document.addEventListener("click", onAnchorClick)
     window.addEventListener("hashchange", onHash)
-    return () => window.removeEventListener("hashchange", onHash)
+    return () => {
+      document.removeEventListener("click", onAnchorClick)
+      window.removeEventListener("hashchange", onHash)
+    }
   }, [])
 
   return (
