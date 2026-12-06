@@ -9,6 +9,26 @@ const ALPHABETS: Record<Exclude<Mode, "words">, string> = {
 
 const COLS = 36
 const ROWS = 44
+const TOTAL = COLS * ROWS
+
+const GRID_NX = new Float32Array(COLS)
+const GRID_NY = new Float32Array(ROWS)
+const CELL_DIST = new Float32Array(TOTAL)
+const CELL_ANG3 = new Float32Array(TOTAL)
+for (let c = 0; c < COLS; c++) GRID_NX[c] = (c + 0.5) / COLS
+for (let r = 0; r < ROWS; r++) {
+  const ny = (r + 0.5) / ROWS
+  GRID_NY[r] = ny
+  const dy = (ny - 0.48) * 1.18
+  for (let c = 0; c < COLS; c++) {
+    const dx = GRID_NX[c] - 0.5
+    const idx = r * COLS + c
+    CELL_DIST[idx] = Math.sqrt(dx * dx + dy * dy)
+    CELL_ANG3[idx] = Math.atan2(dy, dx) * 3
+  }
+}
+const COL_WAVE = new Float32Array(COLS)
+const ROW_WAVE = new Float32Array(ROWS)
 
 export function VeyloglyphPreview() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -76,65 +96,85 @@ export function VeyloglyphPreview() {
       if (rip && ripAge > 1.8) rippleRef.current = null
 
       const phase = phaseRef.current
+      const phase12 = phase * 1.2
+      const phase08 = phase * 0.8
+      const phase06 = phase * 0.6
+      const pActive = pointerRef.current.active
+      const ptrX = pointerRef.current.x
+      const ptrY = pointerRef.current.y
+      const ripActive = Boolean(rip && ripAge < 1.8)
+      const ripFront = ripAge * 0.75
+      const ripFade = 1 - ripAge / 1.8
+      const pLen = phrase.length
+      const isWords = currentMode === "words"
+      const alphabet = isWords ? "" : ALPHABETS[currentMode]
+      const alphaScale = isWords ? 0 : alphabet.length - 0.01
+
+      for (let c = 0; c < COLS; c++) COL_WAVE[c] = Math.sin(GRID_NX[c] * 10 - phase08) * 0.16
+      for (let r = 0; r < ROWS; r++) ROW_WAVE[r] = Math.cos(GRID_NY[r] * 9 + phase06)
 
       for (let r = 0; r < ROWS; r++) {
-        const ny = (r + 0.5) / ROWS
+        const ny = GRID_NY[r]
+        const rowWave = ROW_WAVE[r]
+        const baseY = (r + 0.5) * ch
         for (let c = 0; c < COLS; c++) {
-          const nx = (c + 0.5) / COLS
+          const cellIdx = r * COLS + c
+          const nx = GRID_NX[c]
 
-          const dx = nx - 0.5
-          const dy = (ny - 0.48) * 1.18
-          const dist = Math.sqrt(dx * dx + dy * dy)
-          const angle = Math.atan2(dy, dx)
-          const orbit = dist + 0.045 * Math.sin(angle * 3 + phase * 1.2)
+          const orbit = CELL_DIST[cellIdx] + 0.045 * Math.sin(CELL_ANG3[cellIdx] + phase12)
+          const b1 = (orbit - 0.27) * 9.5
+          const b2 = orbit * 5.2
           const bands =
-            Math.exp(-Math.pow((orbit - 0.27) * 9.5, 2)) * 0.72 +
-            Math.exp(-Math.pow(orbit * 5.2, 2)) * 0.92 +
-            Math.sin(nx * 10 - phase * 0.8) * Math.cos(ny * 9 + phase * 0.6) * 0.16
+            Math.exp(-(b1 * b1)) * 0.72 +
+            Math.exp(-(b2 * b2)) * 0.92 +
+            COL_WAVE[c] * rowWave
 
           let lum = bands + 0.08
           let offsetX = 0
           let offsetY = 0
 
-          if (pointerRef.current.active) {
-            const pdx = nx - pointerRef.current.x
-            const pdy = ny - pointerRef.current.y
-            const pd = Math.sqrt(pdx * pdx + pdy * pdy)
-            if (pd < 0.24 && pd > 0.001) {
-              const push = (1 - pd / 0.24) * 10
-              offsetX += (pdx / pd) * push
-              offsetY += (pdy / pd) * push
-              lum += (1 - pd / 0.24) * 0.28
+          if (pActive) {
+            const pdx = nx - ptrX
+            const pdy = ny - ptrY
+            const pdSq = pdx * pdx + pdy * pdy
+            if (pdSq < 0.0576 && pdSq > 0.000001) {
+              const pd = Math.sqrt(pdSq)
+              const t = 1 - pd / 0.24
+              const push = (t * 10) / pd
+              offsetX += pdx * push
+              offsetY += pdy * push
+              lum += t * 0.28
             }
           }
 
-          if (rip && ripAge < 1.8) {
+          if (ripActive && rip) {
             const rdx = nx - rip.x
             const rdy = ny - rip.y
             const rd = Math.sqrt(rdx * rdx + rdy * rdy)
-            const front = ripAge * 0.75
-            const band = Math.exp(-Math.pow((rd - front) * 14, 2)) * (1 - ripAge / 1.8)
+            const delta = (rd - ripFront) * 14
+            const band = Math.exp(-(delta * delta)) * ripFade
             lum += band * 0.45
             if (rd > 0.001) {
-              offsetX += (rdx / rd) * band * 8
-              offsetY += (rdy / rd) * band * 8
+              const push = (band * 8) / rd
+              offsetX += rdx * push
+              offsetY += rdy * push
             }
           }
 
-          lum = Math.max(0, Math.min(1, lum))
-          let chGlyph: string
-          if (currentMode === "words") {
-            const idx = (r * COLS + c) % phrase.length
-            chGlyph = lum > 0.18 ? phrase[idx] : "·"
-          } else {
-            const alphabet = ALPHABETS[currentMode]
-            const idx = Math.min(alphabet.length - 1, Math.floor(lum * (alphabet.length - 0.01)))
-            chGlyph = alphabet[idx]
-          }
+          if (lum < 0) lum = 0
+          else if (lum > 1) lum = 1
 
-          if (chGlyph === " ") continue
-          ctx.globalAlpha = currentMode === "words" ? Math.max(0.14, lum) : Math.max(0.12, lum * 0.96)
-          ctx.fillText(chGlyph, (c + 0.5) * cw + offsetX, (r + 0.5) * ch + offsetY)
+          let chGlyph: string
+          if (isWords) {
+            chGlyph = lum > 0.18 ? phrase[cellIdx % pLen] : "·"
+            ctx.globalAlpha = lum > 0.14 ? lum : 0.14
+          } else {
+            chGlyph = alphabet[Math.min(alphabet.length - 1, Math.floor(lum * alphaScale))]
+            if (chGlyph === " ") continue
+            const a = lum * 0.96
+            ctx.globalAlpha = a > 0.12 ? a : 0.12
+          }
+          ctx.fillText(chGlyph, (c + 0.5) * cw + offsetX, baseY + offsetY)
         }
       }
 

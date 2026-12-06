@@ -20,20 +20,29 @@ export function DepthRail() {
   useEffect(() => {
     let frame = 0
     const theme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+    let positions: Array<{ top: number; key: Active }> = []
+
+    const measure = () => {
+      positions = stops
+        .map((stop) => {
+          const el = document.getElementById(stop.id)
+          if (!el) return null
+          return { top: el.getBoundingClientRect().top + window.scrollY, key: stop.key }
+        })
+        .filter((entry): entry is { top: number; key: Active } => entry !== null)
+    }
 
     const update = () => {
       frame = 0
+      if (!positions.length) measure()
       const mid = window.scrollY + window.innerHeight * 0.45
       let next: Active = "cover"
 
-      for (const stop of stops) {
-        const section = document.getElementById(stop.id)
-        if (!section) continue
-        const top = section.getBoundingClientRect().top + window.scrollY
-        if (top <= mid) next = stop.key
+      for (const entry of positions) {
+        if (entry.top <= mid) next = entry.key
       }
 
-      setActive(next)
+      setActive((prev) => (prev === next ? prev : next))
 
       const color = next === "cover" || next === "kernel" ? "#1b1a17" : "#eeece7"
       if (theme && theme.content !== color) theme.content = color
@@ -45,28 +54,45 @@ export function DepthRail() {
       frame = requestAnimationFrame(update)
     }
 
+    const onLayout = () => {
+      measure()
+      onScroll()
+    }
+
+    measure()
     update()
+
+    const ro = new ResizeObserver(() => {
+      measure()
+      if (!frame) frame = requestAnimationFrame(update)
+    })
+    ro.observe(document.body)
+
     window.addEventListener("scroll", onScroll, { passive: true })
-    window.addEventListener("resize", onScroll)
+    window.addEventListener("resize", onLayout, { passive: true })
 
     return () => {
       cancelAnimationFrame(frame)
+      ro.disconnect()
       window.removeEventListener("scroll", onScroll)
-      window.removeEventListener("resize", onScroll)
+      window.removeEventListener("resize", onLayout)
     }
   }, [])
 
   useEffect(() => {
     if (!hasScrolled.current) return
-    if (active === "cover") {
-      if (window.location.hash) {
-        window.history.replaceState(null, "", window.location.pathname + window.location.search)
+    const timer = window.setTimeout(() => {
+      if (active === "cover") {
+        if (window.location.hash) {
+          window.history.replaceState(null, "", window.location.pathname + window.location.search)
+        }
+        return
       }
-      return
-    }
-    const id = active === "surface" ? "about" : active
-    if (window.location.hash === `#${id}`) return
-    window.history.replaceState(null, "", `#${id}`)
+      const id = active === "surface" ? "about" : active
+      if (window.location.hash === `#${id}`) return
+      window.history.replaceState(null, "", `#${id}`)
+    }, 120)
+    return () => window.clearTimeout(timer)
   }, [active])
 
   const tone = active === "cover" || active === "kernel" ? "ink" : "paper"

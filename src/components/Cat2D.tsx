@@ -84,13 +84,50 @@ export function Cat2D() {
     let height = 0
     let dpr = 1
     let cells: Cell[] = []
+    let latticeCache: HTMLCanvasElement | null = null
+    let gridMoving = false
     let raf = 0
     let running = false
     let visible = true
     let activeCaption = "tap to pet"
     let activePurrAttr = false
+    let cancelled = false
     let lastTime = performance.now()
     stateRef.current.lastActivityAt = lastTime
+
+    const rebuildLatticeCache = () => {
+      if (!width || !height) return
+      if (!latticeCache) latticeCache = document.createElement("canvas")
+      latticeCache.width = Math.round(width * dpr)
+      latticeCache.height = Math.round(height * dpr)
+      const lctx = latticeCache.getContext("2d")
+      if (!lctx) return
+      lctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      lctx.clearRect(0, 0, width, height)
+
+      const size = Math.min(width, height)
+      const k = size * 0.78
+      const cx = width / 2
+      const cy = height * 0.49
+      const step = size / (cells.length ? Math.sqrt(cells.length) : 25)
+      const clearRx = k * 0.31
+      const clearRy = k * 0.34
+
+      lctx.textAlign = "center"
+      lctx.textBaseline = "middle"
+      lctx.fillStyle = "#f2f0eb"
+      lctx.font = `${step * 0.56}px "Geist Mono Variable", ui-monospace, monospace`
+      for (const cell of cells) {
+        const nx = (cell.x - cx) / clearRx
+        const ny = (cell.y - (cy + k * 0.01)) / clearRy
+        const dCenter = Math.hypot(nx, ny)
+        if (dCenter < 0.88) continue
+        const edgeFade = dCenter < 1.2 ? (dCenter - 0.88) / 0.32 : 1
+        lctx.globalAlpha = Math.max(0.02, 0.12 * edgeFade)
+        lctx.fillText(cell.glyph, cell.x, cell.y)
+      }
+      lctx.globalAlpha = 1
+    }
 
     const syncCaption = (nextText: string, nextPurr: boolean) => {
       if (activeCaption !== nextText) {
@@ -133,6 +170,8 @@ export function Cat2D() {
           })
         }
       }
+      gridMoving = false
+      rebuildLatticeCache()
     }
 
     const scatterGrid = (strength: number) => {
@@ -148,6 +187,7 @@ export function Cat2D() {
         cell.vx += Math.cos(angle) * speed
         cell.vy += Math.sin(angle) * speed
       }
+      gridMoving = true
     }
 
     const spawnSparks = (now: number, glyphs: string[], yOffset = 0) => {
@@ -267,42 +307,48 @@ export function Cat2D() {
       const ripRadius = ripElapsed * size * 0.72
       const ripActive = !staticMode && ripElapsed >= 0 && ripElapsed < 1.1
 
-      ctx.textAlign = "center"
-      ctx.textBaseline = "middle"
-      ctx.fillStyle = paper
-      ctx.font = `${step * 0.56}px "Geist Mono Variable", ui-monospace, monospace`
+      if (!gridMoving && !s.pointer.active && !ripActive && latticeCache) {
+        ctx.drawImage(latticeCache, 0, 0, width, height)
+      } else {
+        ctx.textAlign = "center"
+        ctx.textBaseline = "middle"
+        ctx.fillStyle = paper
+        ctx.font = `${step * 0.56}px "Geist Mono Variable", ui-monospace, monospace`
 
-      const clearRx = k * 0.31
-      const clearRy = k * 0.34
-      for (const cell of cells) {
-        const x = cell.x + cell.dx
-        const y = cell.y + cell.dy
+        const clearRx = k * 0.31
+        const clearRy = k * 0.34
+        const ripBandWidth = size * 0.09
+        for (const cell of cells) {
+          const x = cell.x + cell.dx
+          const y = cell.y + cell.dy
 
-        const nx = (x - cx) / clearRx
-        const ny = (y - (cy + k * 0.01)) / clearRy
-        const dCenter = Math.hypot(nx, ny)
-        if (dCenter < 0.88) continue
+          const nx = (x - cx) / clearRx
+          const ny = (y - (cy + k * 0.01)) / clearRy
+          const dCenter = Math.hypot(nx, ny)
+          if (dCenter < 0.88) continue
 
-        const edgeFade = dCenter < 1.2 ? (dCenter - 0.88) / 0.32 : 1
-        let alpha = 0.12 * edgeFade
+          const edgeFade = dCenter < 1.2 ? (dCenter - 0.88) / 0.32 : 1
+          let alpha = 0.12 * edgeFade
 
-        if (ripActive) {
-          const distFromCat = Math.hypot(x - cx, y - cy)
-          const ringBand = Math.exp(-Math.pow((distFromCat - ripRadius) / (size * 0.09), 2))
-          alpha += ringBand * (1 - ripElapsed / 1.1) * 0.24 * edgeFade
-        }
-
-        if (s.pointer.active) {
-          const dist = Math.hypot(x - s.pointer.x, y - s.pointer.y)
-          if (dist < hoverRadius) {
-            alpha += (1 - dist / hoverRadius) * 0.26 * edgeFade
+          if (ripActive) {
+            const distFromCat = Math.hypot(x - cx, y - cy)
+            const ringDelta = (distFromCat - ripRadius) / ripBandWidth
+            const ringBand = Math.exp(-(ringDelta * ringDelta))
+            alpha += ringBand * (1 - ripElapsed / 1.1) * 0.24 * edgeFade
           }
-        }
 
-        ctx.globalAlpha = Math.max(0.02, Math.min(0.46, alpha))
-        ctx.fillText(cell.glyph, x, y)
+          if (s.pointer.active) {
+            const dist = Math.hypot(x - s.pointer.x, y - s.pointer.y)
+            if (dist < hoverRadius) {
+              alpha += (1 - dist / hoverRadius) * 0.26 * edgeFade
+            }
+          }
+
+          ctx.globalAlpha = Math.max(0.02, Math.min(0.46, alpha))
+          ctx.fillText(cell.glyph, x, y)
+        }
+        ctx.globalAlpha = 1
       }
-      ctx.globalAlpha = 1
 
       const floorY = cy + k * 0.355
       ctx.strokeStyle = "rgb(242 240 235 / 22%)"
@@ -623,28 +669,41 @@ export function Cat2D() {
         s.nextTwitch = now + 2400 + Math.random() * 3400
       }
 
-      const size = Math.min(width, height)
-      const radius = Math.max(40, size * 0.22)
-      const radiusSq = radius * radius
-      const damping = Math.exp(-9 * dt)
-      for (const cell of cells) {
-        if (s.pointer.active) {
-          const dx = cell.x + cell.dx - s.pointer.x
-          const dy = cell.y + cell.dy - s.pointer.y
-          const dSq = dx * dx + dy * dy
-          if (dSq < radiusSq && dSq > 0.01) {
-            const d = Math.sqrt(dSq)
-            const f = (1 - d / radius) * 1400
-            cell.vx += (dx / d) * f * dt
-            cell.vy += (dy / d) * f * dt
+      if (gridMoving || s.pointer.active) {
+        const size = Math.min(width, height)
+        const radius = Math.max(40, size * 0.22)
+        const radiusSq = radius * radius
+        const damping = Math.exp(-9 * dt)
+        let stillMoving = false
+        for (const cell of cells) {
+          if (s.pointer.active) {
+            const dx = cell.x + cell.dx - s.pointer.x
+            const dy = cell.y + cell.dy - s.pointer.y
+            const dSq = dx * dx + dy * dy
+            if (dSq < radiusSq && dSq > 0.01) {
+              const d = Math.sqrt(dSq)
+              const f = (1 - d / radius) * 1400
+              cell.vx += (dx / d) * f * dt
+              cell.vy += (dy / d) * f * dt
+            }
+          }
+          cell.vx += -cell.dx * 70 * dt
+          cell.vy += -cell.dy * 70 * dt
+          cell.vx *= damping
+          cell.vy *= damping
+          cell.dx += cell.vx * dt
+          cell.dy += cell.vy * dt
+          if (
+            !stillMoving &&
+            (Math.abs(cell.dx) > 0.04 ||
+              Math.abs(cell.dy) > 0.04 ||
+              Math.abs(cell.vx) > 0.4 ||
+              Math.abs(cell.vy) > 0.4)
+          ) {
+            stillMoving = true
           }
         }
-        cell.vx += -cell.dx * 70 * dt
-        cell.vy += -cell.dy * 70 * dt
-        cell.vx *= damping
-        cell.vy *= damping
-        cell.dx += cell.vx * dt
-        cell.dy += cell.vy * dt
+        gridMoving = stillMoving
       }
 
       if (s.sparks.length) {
@@ -712,6 +771,7 @@ export function Cat2D() {
     triggerPetRef.current = () => triggerReaction(false)
 
     const onPointerMove = (e: PointerEvent) => {
+      if (!visible) return
       const now = performance.now()
       const rect = canvas.getBoundingClientRect()
       if (!rect.width || !rect.height) return
@@ -784,7 +844,7 @@ export function Cat2D() {
       const s = stateRef.current
       s.pointer.x = px
       s.pointer.y = py
-      s.pointer.active = true
+      s.pointer.active = e.pointerType !== "touch"
       const noseDist = Math.hypot(px - s.noseX, py - s.noseY)
       triggerReaction(noseDist <= s.noseRadius)
     }
@@ -842,8 +902,14 @@ export function Cat2D() {
     buildGrid()
     draw(performance.now())
     start()
+    document.fonts?.ready.then(() => {
+      if (cancelled) return
+      rebuildLatticeCache()
+      draw(performance.now())
+    })
 
     return () => {
+      cancelled = true
       running = false
       cancelAnimationFrame(raf)
       ro.disconnect()
