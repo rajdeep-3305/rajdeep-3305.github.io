@@ -27,10 +27,12 @@ function ExternalLink({
   href,
   children,
   className,
+  context,
 }: {
   href: string
   children: ReactNode
   className?: string
+  context?: string
 }) {
   return (
     <a
@@ -41,7 +43,9 @@ function ExternalLink({
     >
       {children}
       <ArrowUpRight className="text-link-arrow" />
-      <span className="sr-only"> (opens in a new tab)</span>
+      <span className="sr-only">
+        {context ? ` — ${context}` : ""} (opens in a new tab)
+      </span>
     </a>
   )
 }
@@ -284,7 +288,9 @@ export default function App() {
               <p className="mono-note">Zero dependencies · 4 alphabets · 5 palettes · offline PWA</p>
               <div className="link-row">
                 <ExternalLink href={veyloglyph.href}>Open studio</ExternalLink>
-                <ExternalLink href={veyloglyph.source}>Source</ExternalLink>
+                <ExternalLink href={veyloglyph.source} context="Veyloglyph">
+                  Source
+                </ExternalLink>
               </div>
             </div>
           </div>
@@ -302,7 +308,9 @@ export default function App() {
               <p className="mono-note">{runedact.coldStart}</p>
               <div className="link-row">
                 <ExternalLink href={runedact.href}>Open Runedact</ExternalLink>
-                <ExternalLink href={runedact.source}>Source</ExternalLink>
+                <ExternalLink href={runedact.source} context="Runedact">
+                  Source
+                </ExternalLink>
               </div>
             </div>
 
@@ -403,7 +411,9 @@ export default function App() {
                 <p className="tree-target">{tree.target}</p>
                 <p className="tree-line">{tree.line}</p>
                 <div className="link-row">
-                  <ExternalLink href={tree.href}>Org / repo</ExternalLink>
+                  <ExternalLink href={tree.href} context={tree.name}>
+                    Org / repo
+                  </ExternalLink>
                   <ExternalLink href={tree.secondaryHref}>{tree.secondaryLabel}</ExternalLink>
                 </div>
               </article>
