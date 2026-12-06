@@ -72,6 +72,10 @@ h6 {
     --line-strong: rgb(27 26 23 / 32%);
     --on-dark: #f2f0eb;
     --on-dark-muted: #b8b4ab;
+    --on-dark-line: rgb(242 240 235 / 18%);
+    --ink-deep: #131210;
+    --ink-veil: rgb(27 26 23 / 78%);
+    --well: rgb(0 0 0 / 28%);
 
     --rail: clamp(188px, 17vw, 310px);
     --depth: 72px;
@@ -425,9 +429,9 @@ h6 {
 .cat2d-caption {
     margin-top: 2px;
     min-height: 36px;
-    border: 1px solid rgb(242 240 235 / 18%);
+    border: 1px solid var(--on-dark-line);
     border-radius: 999px;
-    background: rgb(27 26 23 / 78%);
+    background: var(--ink-veil);
     padding: 4px 12px;
     color: var(--on-dark-muted);
     font-family: var(--font-mono);
@@ -1349,7 +1353,7 @@ h6 {
 .rb-sysfs {
     margin-top: 22px;
     border: 1px solid var(--rule);
-    background: rgb(0 0 0 / 28%);
+    background: var(--well);
     padding: 14px;
     overflow-x: auto;
     color: var(--fg-soft);
@@ -1595,7 +1599,7 @@ h6 {
     max-width: 100%;
     overflow: hidden;
     border: 1px solid var(--rule);
-    background: #131210;
+    background: var(--ink-deep);
     color: var(--on-dark);
     color-scheme: dark;
 }
@@ -1962,7 +1966,7 @@ h6 {
 }
 
 .terminal::backdrop {
-    background: rgb(17 16 14 / 74%);
+    background: rgb(17 16 14 / 74%); /* ::backdrop can't use custom properties in older browsers */
 }
 
 .terminal-panel {
@@ -1976,7 +1980,7 @@ h6 {
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    border-bottom: 1px solid rgb(242 240 235 / 18%);
+    border-bottom: 1px solid var(--on-dark-line);
     padding: 6px 8px 6px 16px;
     color: var(--on-dark-muted);
     font-family: var(--font-mono);
@@ -2033,7 +2037,7 @@ h6 {
     display: flex;
     align-items: center;
     gap: 8px;
-    border-top: 1px solid rgb(242 240 235 / 18%);
+    border-top: 1px solid var(--on-dark-line);
     padding: 4px 16px;
     font-family: var(--font-mono);
     font-size: var(--fs-small);
