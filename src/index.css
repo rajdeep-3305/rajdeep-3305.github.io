@@ -2901,11 +2901,16 @@ h6 {
     .console-trigger,
     .contact-foot a,
     .proof-note-btn,
-    .proof-toggle-all {
+    .proof-toggle-all,
+    .cat2d-caption,
+    .veylo-chip,
+    .veylo-ripple,
+    .rb-view-btn {
         min-height: 44px;
     }
 
-    .proof-note-btn {
+    .proof-note-btn,
+    .rb-controls button {
         min-width: 44px;
     }
 
